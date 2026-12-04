@@ -13,7 +13,7 @@ import tools.jackson.databind.JavaType;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
-public abstract class InFileRepository<T extends BaseEntity> implements Repo<T> {
+public abstract class InFileRepository<T extends BaseEntity> extends AbstractRepo<T> {
 
     private static final String dir = System.getProperty("data.dir", "src/main/resources/data");
     private static final JsonMapper mapper = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
@@ -21,10 +21,12 @@ public abstract class InFileRepository<T extends BaseEntity> implements Repo<T> 
     private final Path path;
     private final List<T> entities;
     private final JavaType listType;
+    private final String prefix;
 
     protected InFileRepository(String file, Class<T> type) {
         path = Path.of(dir, file);
         listType = mapper.getTypeFactory().constructCollectionType(List.class, type);
+        prefix = type.getSimpleName().toLowerCase();
 
         if (Files.exists(path)) {
             entities = new ArrayList<>(mapper.<List<T>>readValue(path.toFile(), listType));
@@ -48,7 +50,7 @@ public abstract class InFileRepository<T extends BaseEntity> implements Repo<T> 
 
     public T save(T entity) {
         if (entity.getId() == null || entity.getId().isBlank()) {
-            throw new IllegalArgumentException("Entity id cannot be null or blank");
+            entity.setId(nextId(prefix));
         }
 
         entities.removeIf(e -> e.getId().equals(entity.getId()));
