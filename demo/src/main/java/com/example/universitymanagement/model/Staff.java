@@ -3,20 +3,32 @@ package com.example.universitymanagement.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.OneToMany;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
     @JsonSubTypes.Type(value = Teacher.class, name = "teacher"),
     @JsonSubTypes.Type(value = Assistant.class, name = "assistant")
 })
-
+@Entity
+// teachers and assistants share one staff table
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Staff extends BaseEntity {
 	private String name;
+	@OneToMany(mappedBy = "staff", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<TeachingAssignment> assignments = new ArrayList<>();
-	
 
 	protected Staff() {}
 

@@ -5,10 +5,30 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+
+@Entity
 public class Department extends BaseEntity {
 	private String name;
+	@Column(name = "university_id")
 	private String universityId; // not in the uml, needed to keep University.departments in sync
+	// read-only link over the same column, gives the foreign key in mysql
+	@ManyToOne
+	@JoinColumn(name = "university_id", insertable = false, updatable = false)
+	private University university;
+	@OneToMany(mappedBy = "department", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Course> courses = new ArrayList<>();
+	@OneToMany(mappedBy = "department", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Teacher> teachers = new ArrayList<>();
 
 	public Department() {}
