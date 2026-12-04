@@ -6,7 +6,7 @@ import java.util.List;
 import com.example.universitymanagement.model.BaseEntity;
 
 
-public abstract class BaseRepo<T extends BaseEntity> implements Repo<T> {
+public abstract class InMemoryRepository<T extends BaseEntity> extends AbstractRepo<T> {
 
     private final List<T> list = new ArrayList<>();
 
