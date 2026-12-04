@@ -13,6 +13,27 @@
         <tr><th>City</th><td th:text="${university.city}"></td></tr>
     </table>
 
+    <h2>Departments</h2>
+    <p th:if="${#lists.isEmpty(university.departments)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(university.departments)}">
+        <tr><th>ID</th><th>Name</th></tr>
+        <tr th:each="dep : ${university.departments}">
+            <td><a th:href="@{'/departments/' + ${dep.id}}" th:text="${dep.id}"></a></td>
+            <td th:text="${dep.name}"></td>
+        </tr>
+    </table>
+
+    <h2>Rooms</h2>
+    <p th:if="${#lists.isEmpty(university.rooms)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(university.rooms)}">
+        <tr><th>ID</th><th>Number</th><th>Capacity</th></tr>
+        <tr th:each="room : ${university.rooms}">
+            <td><a th:href="@{'/rooms/' + ${room.id}}" th:text="${room.id}"></a></td>
+            <td th:text="${room.number}"></td>
+            <td th:text="${room.capacity}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/universities/' + ${university.id} + '/edit'}">Edit</a>
     <a th:href="@{/universities}">Back to list</a>
