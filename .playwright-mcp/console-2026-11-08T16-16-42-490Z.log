@@ -1,0 +1,5 @@
+[     289ms] [WARNING] [JavaScript Warning: "This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”." {file: "http://localhost:8080/hello" line: 0}] @ http://localhost:8080/hello:0
+[    1289ms] [WARNING] [JavaScript Warning: "This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”." {file: "http://localhost:8080/nope" line: 0}] @ http://localhost:8080/nope:0
+[   26990ms] [WARNING] [JavaScript Warning: "This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”." {file: "http://localhost:8080/courses" line: 0}] @ http://localhost:8080/courses:0
+[   57454ms] [WARNING] [JavaScript Warning: "This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”." {file: "http://localhost:8080/enrollments" line: 0}] @ http://localhost:8080/enrollments:0
+[   90296ms] [WARNING] [JavaScript Warning: "This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”." {file: "http://localhost:8080/teachingassignments" line: 0}] @ http://localhost:8080/teachingassignments:0
