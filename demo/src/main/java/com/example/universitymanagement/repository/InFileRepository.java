@@ -15,7 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 public abstract class InFileRepository<T extends BaseEntity> implements Repo<T> {
 
-    private static final String dir = "src/main/resources/data";
+    private static final String dir = System.getProperty("data.dir", "src/main/resources/data");
     private static final JsonMapper mapper = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
 
     private final Path path;
