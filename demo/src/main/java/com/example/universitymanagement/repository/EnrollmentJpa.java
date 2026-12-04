@@ -6,9 +6,9 @@ import org.springframework.stereotype.Repository;
 import com.example.universitymanagement.model.Enrollment;
 
 @Repository
-@Profile("file")
-public class EnrollmentRepository extends InFileRepository<Enrollment>{
-    EnrollmentRepository(){
-        super("enrollment.json", Enrollment.class);
-    };
+@Profile("mysql")
+public class EnrollmentJpa extends JpaRepo<Enrollment> {
+    EnrollmentJpa(EnrollmentJpaData jpa) {
+        super(jpa, Enrollment.class);
+    }
 }

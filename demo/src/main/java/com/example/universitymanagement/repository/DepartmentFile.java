@@ -7,8 +7,8 @@ import com.example.universitymanagement.model.Department;
 
 @Repository
 @Profile("file")
-public class DepartmentRepository extends InFileRepository<Department> {
-    DepartmentRepository(){
+public class DepartmentFile extends InFileRepository<Department> {
+    DepartmentFile(){
         super("department.json", Department.class);
     }
 }

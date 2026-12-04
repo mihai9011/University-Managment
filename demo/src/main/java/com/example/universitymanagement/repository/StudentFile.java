@@ -3,12 +3,12 @@ package com.example.universitymanagement.repository;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
-import com.example.universitymanagement.model.Room;
+import com.example.universitymanagement.model.Student;
 
 @Repository
 @Profile("file")
-public class RoomRepository extends InFileRepository<Room> {
-    RoomRepository(){
-        super("room.json", Room.class);
-    }
+public class StudentFile extends InFileRepository<Student>{
+    StudentFile(){
+        super("student.json", Student.class);
+    };
 }
