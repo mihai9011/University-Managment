@@ -4,12 +4,22 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
+
+@Entity
 public class Student extends BaseEntity {
 	private String name;
 	private String email; // neue Eigenschaft (Aufgabe 5)
 	private LocalDate birthDate; // neue Eigenschaft (Aufgabe 5)
+	@OneToMany(mappedBy = "student", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Enrollment> enrollments = new ArrayList<>();
 
 	public Student() {}

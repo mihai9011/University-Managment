@@ -5,13 +5,38 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+
+@Entity
 public class Course extends BaseEntity {
 	private String title;
 	private int credits;
 	private String semester; // neue Eigenschaft (Aufgabe 5)
+	@Column(name = "department_id")
 	private String departmentId;
+	@Column(name = "room_id")
 	private String roomId;
+	// read-only link over the same column, gives the foreign key in mysql
+	@ManyToOne
+	@JoinColumn(name = "department_id", insertable = false, updatable = false)
+	private Department department;
+	// read-only link over the same column, gives the foreign key in mysql
+	@ManyToOne
+	@JoinColumn(name = "room_id", insertable = false, updatable = false)
+	private Room room;
+	@OneToMany(mappedBy = "course", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Enrollment> enrollments = new ArrayList<>();
+	@OneToMany(mappedBy = "course", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<TeachingAssignment> assignments = new ArrayList<>();
 
 	public Course() {}
