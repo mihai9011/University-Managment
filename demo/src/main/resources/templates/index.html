@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>University Management</title>
+</head>
+<body>
+    <h1>University Management</h1>
+
+    <p>Storage: <b th:text="${#strings.arrayJoin(@environment.activeProfiles, ', ')}">file</b></p>
+
+    <ul>
+        <li><a th:href="@{/universities}">Universities</a></li>
+        <li><a th:href="@{/departments}">Departments</a></li>
+        <li><a th:href="@{/rooms}">Rooms</a></li>
+        <li><a th:href="@{/courses}">Courses</a></li>
+        <li><a th:href="@{/staff}">Staff</a></li>
+        <li><a th:href="@{/students}">Students</a></li>
+        <li><a th:href="@{/enrollments}">Enrollments</a></li>
+        <li><a th:href="@{/teachingassignments}">Teaching Assignments</a></li>
+    </ul>
+</body>
+</html>
