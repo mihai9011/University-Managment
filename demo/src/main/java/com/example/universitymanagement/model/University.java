@@ -5,10 +5,22 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
+
+@Entity
 public class University extends BaseEntity {
 	private String name;
 	private String city;
+	@OneToMany(mappedBy = "university", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Department> departments = new ArrayList<>();
+	@OneToMany(mappedBy = "university", fetch = FetchType.EAGER)
+	@Fetch(FetchMode.SUBSELECT)
 	private List<Room> rooms = new ArrayList<>();
 
 	public University() {}

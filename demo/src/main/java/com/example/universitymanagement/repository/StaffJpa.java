@@ -6,9 +6,9 @@ import org.springframework.stereotype.Repository;
 import com.example.universitymanagement.model.Staff;
 
 @Repository
-@Profile("file")
-public class StaffRepository extends InFileRepository<Staff>{
-    StaffRepository(){
-        super("staff.json", Staff.class);
-    };
+@Profile("mysql")
+public class StaffJpa extends JpaRepo<Staff> {
+    StaffJpa(StaffJpaData jpa) {
+        super(jpa, Staff.class);
+    }
 }

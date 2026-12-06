@@ -2,9 +2,20 @@ package com.example.universitymanagement.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Teacher extends Staff {
 	private String title;
+	@Column(name = "department_id")
 	private String departmentId;
+	// read-only link over the same column, gives the foreign key in mysql
+	@ManyToOne
+	@JoinColumn(name = "department_id", insertable = false, updatable = false)
+	private Department department;
 	private String email; // neue Eigenschaft (Aufgabe 5)
 	private LocalDate hireDate; // neue Eigenschaft (Aufgabe 5)
 

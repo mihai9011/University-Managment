@@ -13,6 +13,28 @@
         <tr><th>University ID</th><td th:text="${department.universityId}"></td></tr>
     </table>
 
+    <h2>Courses</h2>
+    <p th:if="${#lists.isEmpty(department.courses)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(department.courses)}">
+        <tr><th>ID</th><th>Title</th><th>Semester</th></tr>
+        <tr th:each="c : ${department.courses}">
+            <td><a th:href="@{'/courses/' + ${c.id}}" th:text="${c.id}"></a></td>
+            <td th:text="${c.title}"></td>
+            <td th:text="${c.semester}"></td>
+        </tr>
+    </table>
+
+    <h2>Teachers</h2>
+    <p th:if="${#lists.isEmpty(department.teachers)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(department.teachers)}">
+        <tr><th>ID</th><th>Name</th><th>Title</th></tr>
+        <tr th:each="t : ${department.teachers}">
+            <td><a th:href="@{'/staff/' + ${t.id}}" th:text="${t.id}"></a></td>
+            <td th:text="${t.name}"></td>
+            <td th:text="${t.title}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/departments/' + ${department.id} + '/edit'}">Edit</a>
     <a th:href="@{/departments}">Back to list</a>

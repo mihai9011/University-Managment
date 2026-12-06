@@ -16,6 +16,28 @@
         <tr><th>Room ID</th><td th:text="${course.roomId}"></td></tr>
     </table>
 
+    <h2>Enrollments</h2>
+    <p th:if="${#lists.isEmpty(course.enrollments)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(course.enrollments)}">
+        <tr><th>ID</th><th>Student ID</th><th>Grade</th></tr>
+        <tr th:each="e : ${course.enrollments}">
+            <td><a th:href="@{'/enrollments/' + ${e.id}}" th:text="${e.id}"></a></td>
+            <td th:text="${e.studentId}"></td>
+            <td th:text="${e.grade}"></td>
+        </tr>
+    </table>
+
+    <h2>Teaching Assignments</h2>
+    <p th:if="${#lists.isEmpty(course.assignments)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(course.assignments)}">
+        <tr><th>ID</th><th>Staff ID</th><th>Type</th></tr>
+        <tr th:each="a : ${course.assignments}">
+            <td><a th:href="@{'/teachingassignments/' + ${a.id}}" th:text="${a.id}"></a></td>
+            <td th:text="${a.staffId}"></td>
+            <td th:text="${a.managing}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/courses/' + ${course.id} + '/edit'}">Edit</a>
     <a th:href="@{/courses}">Back to list</a>
