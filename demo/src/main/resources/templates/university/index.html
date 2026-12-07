@@ -9,6 +9,7 @@
     <h1>Universities</h1>
 
     <a th:href="@{/universities/new}">Add a new university</a>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
     <table border="1">

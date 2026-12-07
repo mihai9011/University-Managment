@@ -14,10 +14,15 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Department extends BaseEntity {
+	@NotBlank(message = "Department name is required")
+	@Size(max = 100, message = "Department name must be at most 100 characters")
 	private String name;
+	@NotBlank(message = "University ID is required")
 	@Column(name = "university_id")
 	private String universityId; // not in the uml, needed to keep University.departments in sync
 	// read-only link over the same column, gives the foreign key in mysql

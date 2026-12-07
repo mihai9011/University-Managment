@@ -15,6 +15,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
@@ -25,6 +27,8 @@ import jakarta.persistence.OneToMany;
 // teachers and assistants share one staff table
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Staff extends BaseEntity {
+	@NotBlank(message = "Name is required")
+	@Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
 	private String name;
 	@OneToMany(mappedBy = "staff", fetch = FetchType.EAGER)
 	@Fetch(FetchMode.SUBSELECT)

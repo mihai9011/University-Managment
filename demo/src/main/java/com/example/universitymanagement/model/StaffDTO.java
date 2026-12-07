@@ -2,8 +2,16 @@ package com.example.universitymanagement.model;
 
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
 public class StaffDTO {
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
+    @NotBlank(message = "Staff type is required")
+    @Pattern(regexp = "teacher|assistant", flags = Pattern.Flag.CASE_INSENSITIVE, message = "Staff type must be teacher or assistant")
     private String type; // "teacher" or "assistant"
     private String id;
 

@@ -9,6 +9,7 @@
     <h1>Departments</h1>
 
     <a th:href="@{/departments/new}">Add a new department</a>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
     <table border="1">

@@ -7,20 +7,29 @@
 <body>
     <h1>Add or Edit Student</h1>
 
-    <form th:action="@{/students}" th:object="${student}" method="post">
+    <form th:action="@{/students}" th:object="${student}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Name:</label>
         <input type="text" th:field="*{name}" required />
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
         <br><br>
 
         <label>Email:</label>
         <input type="email" th:field="*{email}" required />
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
         <br><br>
 
         <label>Birth Date:</label>
         <input type="date" th:field="*{birthDate}" required />
+        <span th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>

@@ -9,6 +9,7 @@
     <h1>Students</h1>
     
     <a th:href="@{/students/new}">Add a new student</a>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
     <table border="1">

@@ -7,28 +7,39 @@
 <body>
     <h1>Add or Edit Course</h1>
 
-    <form th:action="@{/courses}" th:object="${course}" method="post">
+    <form th:action="@{/courses}" th:object="${course}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Title:</label>
         <input type="text" th:field="*{title}" required />
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></span>
         <br><br>
 
         <label>Credits:</label>
-        <input type="number" th:field="*{credits}" min="0" required />
+        <input type="number" th:field="*{credits}" min="1" required />
+        <span th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}" style="color: red;"></span>
         <br><br>
 
         <label>Semester:</label>
         <input type="text" th:field="*{semester}" required />
+        <span th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}" style="color: red;"></span>
         <br><br>
 
         <label>Department ID:</label>
         <input type="text" th:field="*{departmentId}" required />
+        <span th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}" style="color: red;"></span>
         <br><br>
 
         <label>Room ID:</label>
         <input type="text" th:field="*{roomId}" required />
+        <span th:if="${#fields.hasErrors('roomId')}" th:errors="*{roomId}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>

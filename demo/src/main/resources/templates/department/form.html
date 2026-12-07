@@ -7,16 +7,24 @@
 <body>
     <h1>Add or Edit Department</h1>
 
-    <form th:action="@{/departments}" th:object="${department}" method="post">
+    <form th:action="@{/departments}" th:object="${department}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Name:</label>
         <input type="text" th:field="*{name}" required />
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
         <br><br>
 
         <label>University ID:</label>
         <input type="text" th:field="*{universityId}" required />
+        <span th:if="${#fields.hasErrors('universityId')}" th:errors="*{universityId}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>

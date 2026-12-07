@@ -7,16 +7,24 @@
 <body>
     <h1>Add or Edit Teaching Assignment</h1>
 
-    <form th:action="@{/teachingassignments}" th:object="${teachingAssignment}" method="post">
+    <form th:action="@{/teachingassignments}" th:object="${teachingAssignment}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Course ID:</label>
         <input type="text" th:field="*{courseId}" required />
+        <span th:if="${#fields.hasErrors('courseId')}" th:errors="*{courseId}" style="color: red;"></span>
         <br><br>
 
         <label>Staff ID:</label>
         <input type="text" th:field="*{staffId}" required />
+        <span th:if="${#fields.hasErrors('staffId')}" th:errors="*{staffId}" style="color: red;"></span>
         <br><br>
 
         <label>Managing Type:</label>
@@ -25,6 +33,7 @@
             <option value="SEMINAR">SEMINAR</option>
             <option value="COURSE">COURSE</option>
         </select>
+        <span th:if="${#fields.hasErrors('managing')}" th:errors="*{managing}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>
