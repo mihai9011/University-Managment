@@ -72,12 +72,12 @@
         <!-- Fields specific to Assistant -->
         <div id="assistantFields" style="display:none;">
             <label>Assistant Role:</label>
-            <select th:field="*{assistantRole}">
+            <select th:field="*{role}">
                 <option value="LAB">LAB</option>
                 <option value="TA">TA</option>
                 <option value="GRADER">GRADER</option>
             </select>
-            <span th:if="${#fields.hasErrors('assistantRole')}" th:errors="*{assistantRole}" style="color: red;"></span>
+            <span th:if="${#fields.hasErrors('role')}" th:errors="*{role}" style="color: red;"></span>
             <br><br>
         </div>
 

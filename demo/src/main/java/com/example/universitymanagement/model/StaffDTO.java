@@ -22,7 +22,7 @@ public class StaffDTO {
     private LocalDate hireDate;
     
     // Assistant specific fields (as String, to be parsed into Enum later)
-    private String assistantRole;
+    private String role;
 
     public StaffDTO() {}
 
@@ -47,6 +47,6 @@ public class StaffDTO {
     public LocalDate getHireDate() { return hireDate; }
     public void setHireDate(LocalDate hireDate) { this.hireDate = hireDate; }
 
-    public String getAssistantRole() { return assistantRole; }
-    public void setAssistantRole(String assistantRole) { this.assistantRole = assistantRole; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }

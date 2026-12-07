@@ -121,7 +121,8 @@ class ValidationErrorHandlingTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("staff/form"))
                 .andExpect(model().attributeHasFieldErrors("staffDto", "name", "title", "departmentId", "email", "hireDate"))
-                .andExpect(content().string(containsString("Title is required")));
+                .andExpect(content().string(containsString("Title is required")))
+                .andExpect(content().string(containsString("Title must be between 2 and 50 characters")));
 
         mockMvc.perform(post("/enrollments").param("studentId", "").param("courseId", ""))
                 .andExpect(status().isOk())
@@ -139,7 +140,7 @@ class ValidationErrorHandlingTest {
     @Test
     void validAssistantSaveSucceedsEvenWhenTeacherFieldsAreEmpty() throws Exception {
         mockMvc.perform(post("/staff").param("type", "assistant").param("name", "Assistant Test")
-                        .param("assistantRole", "TA"))
+                        .param("role", "TA"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/staff"));
     }
