@@ -23,12 +23,19 @@
 <body>
     <h1>Add or Edit Staff Member</h1>
 
-    <form th:action="@{/staff}" th:object="${staffDto}" method="post">
+    <form th:action="@{/staff}" th:object="${staffDto}" method="post" novalidate>
         
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
+
         <input type="hidden" th:field="*{id}" />
 
         <label>Name:</label>
         <input type="text" th:field="*{name}" required />
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
         <br><br>
 
         <label>Role:</label>
@@ -36,35 +43,41 @@
             <option value="teacher">Teacher</option>
             <option value="assistant">Assistant</option>
         </select>
+        <span th:if="${#fields.hasErrors('type')}" th:errors="*{type}" style="color: red;"></span>
         <br><br>
 
         <!-- Fields specific to Teacher -->
         <div id="teacherFields" style="display:none;">
             <label>Title:</label>
             <input type="text" th:field="*{title}" />
+            <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></span>
             <br><br>
 
             <label>Department ID:</label>
             <input type="text" th:field="*{departmentId}" />
+            <span th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}" style="color: red;"></span>
             <br><br>
 
             <label>Email:</label>
             <input type="email" th:field="*{email}" />
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
             <br><br>
 
             <label>Hire Date:</label>
             <input type="date" th:field="*{hireDate}" />
+            <span th:if="${#fields.hasErrors('hireDate')}" th:errors="*{hireDate}" style="color: red;"></span>
             <br><br>
         </div>
 
         <!-- Fields specific to Assistant -->
         <div id="assistantFields" style="display:none;">
             <label>Assistant Role:</label>
-            <select th:field="*{assistantRole}">
+            <select th:field="*{role}">
                 <option value="LAB">LAB</option>
                 <option value="TA">TA</option>
                 <option value="GRADER">GRADER</option>
             </select>
+            <span th:if="${#fields.hasErrors('role')}" th:errors="*{role}" style="color: red;"></span>
             <br><br>
         </div>
 

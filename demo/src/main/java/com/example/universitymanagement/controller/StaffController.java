@@ -1,8 +1,15 @@
 package com.example.universitymanagement.controller;
 
+import java.util.Comparator;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.universitymanagement.model.StaffDTO;
 import com.example.universitymanagement.model.Assistant;
@@ -11,14 +18,20 @@ import com.example.universitymanagement.model.Staff;
 import com.example.universitymanagement.model.Teacher;
 import com.example.universitymanagement.service.StaffService;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Valid;
+import jakarta.validation.Validator;
+
 @Controller
 @RequestMapping("/staff")
 public class StaffController {
 
     private final StaffService staffService;
+    private final Validator validator;
 
-    public StaffController(StaffService staffService) {
+    public StaffController(StaffService staffService, Validator validator) {
         this.staffService = staffService;
+        this.validator = validator;
     }
 
     @GetMapping
@@ -54,7 +67,7 @@ public class StaffController {
             dto.setHireDate(teacher.getHireDate());
         } else if (staff instanceof Assistant assistant) {
             dto.setType("assistant");
-            dto.setAssistantRole(assistant.getRole() != null ? assistant.getRole().name() : null);
+            dto.setRole(assistant.getRole() != null ? assistant.getRole().name() : null);
         }
         
         model.addAttribute("staffDto", dto);
@@ -62,42 +75,77 @@ public class StaffController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute StaffDTO staffDto) {
+    public String save(@Valid @ModelAttribute("staffDto") StaffDTO staffDto, BindingResult bindingResult) {
+        Staff staff = buildStaff(staffDto, bindingResult);
+        if (staff != null) {
+            Set<String> dtoErrorFields = bindingResult.getFieldErrors().stream()
+                    .map(FieldError::getField)
+                    .collect(Collectors.toSet());
+            validator.validate(staff).stream()
+                    .sorted(Comparator.comparing((ConstraintViolation<Staff> v) -> v.getPropertyPath().toString())
+                            .thenComparing(ConstraintViolation::getMessage))
+                    .forEach(violation -> {
+                        String field = violation.getPropertyPath().toString();
+                        if (!dtoErrorFields.contains(field)) {
+                            bindingResult.rejectValue(field, "error." + field, violation.getMessage());
+                        }
+                    });
+        }
+
+        if (bindingResult.hasErrors()) {
+            return "staff/form";
+        }
+
+        try {
+            staffService.save(staff);
+        } catch (IllegalArgumentException e) {
+            bindingResult.reject("error.business", e.getMessage());
+            return "staff/form";
+        }
+
+        return "redirect:/staff";
+    }
+
+    private Staff buildStaff(StaffDTO staffDto, BindingResult bindingResult) {
         if ("assistant".equalsIgnoreCase(staffDto.getType())) {
             Assistant assistant = new Assistant();
-
-            //if its editing, keeping the old id
-            if (staffDto.getId() != null && !staffDto.getId().isBlank()) {
-                assistant.setId(staffDto.getId());
-            }
-
+            copyId(staffDto, assistant);
             assistant.setName(staffDto.getName());
-            assistant.setRole(AssistantRole.valueOf(staffDto.getAssistantRole())); 
-        
-            staffService.save(assistant);
-        } else {
-            Teacher teacher = new Teacher();
-
-            // if its editing, keeping the old id
-            if (staffDto.getId() != null && !staffDto.getId().isBlank()) {
-                teacher.setId(staffDto.getId());
+            if (staffDto.getRole() != null && !staffDto.getRole().isBlank()) {
+                try {
+                    assistant.setRole(AssistantRole.valueOf(staffDto.getRole()));
+                } catch (IllegalArgumentException e) {
+                    bindingResult.rejectValue("role", "error.role", "Invalid assistant role");
+                }
             }
-
+            return assistant;
+        }
+        if ("teacher".equalsIgnoreCase(staffDto.getType())) {
+            Teacher teacher = new Teacher();
+            copyId(staffDto, teacher);
             teacher.setName(staffDto.getName());
             teacher.setTitle(staffDto.getTitle());
             teacher.setDepartmentId(staffDto.getDepartmentId());
             teacher.setEmail(staffDto.getEmail());
             teacher.setHireDate(staffDto.getHireDate());
-        
-            staffService.save(teacher);
+            return teacher;
         }
-        
-        return "redirect:/staff"; 
+        return null;
+    }
+
+    private void copyId(StaffDTO staffDto, Staff staff) {
+        if (staffDto.getId() != null && !staffDto.getId().isBlank()) {
+            staff.setId(staffDto.getId());
+        }
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
-        staffService.delete(id);
-        return "redirect:/staff"; 
+    public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            staffService.delete(id);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/staff";
     }
 }

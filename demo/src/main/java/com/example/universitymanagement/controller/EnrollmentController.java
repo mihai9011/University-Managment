@@ -2,9 +2,13 @@ package com.example.universitymanagement.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.example.universitymanagement.model.Enrollment;
 import com.example.universitymanagement.service.EnrollmentService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/enrollments")
@@ -42,14 +46,26 @@ public class EnrollmentController {
 
 
     @PostMapping
-    public String save(@ModelAttribute Enrollment enrollment) {
-        enrollmentService.save(enrollment);
+    public String save(@Valid @ModelAttribute("enrollment") Enrollment enrollment, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "enrollment/form";
+        }
+        try {
+            enrollmentService.save(enrollment);
+        } catch (IllegalArgumentException e) {
+            bindingResult.reject("error.business", e.getMessage());
+            return "enrollment/form";
+        }
         return "redirect:/enrollments"; 
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
-        enrollmentService.delete(id);
+    public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            enrollmentService.delete(id);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/enrollments"; 
     }
 }

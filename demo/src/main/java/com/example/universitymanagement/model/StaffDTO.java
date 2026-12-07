@@ -2,8 +2,16 @@ package com.example.universitymanagement.model;
 
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
 public class StaffDTO {
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
+    @NotBlank(message = "Staff type is required")
+    @Pattern(regexp = "teacher|assistant", flags = Pattern.Flag.CASE_INSENSITIVE, message = "Staff type must be teacher or assistant")
     private String type; // "teacher" or "assistant"
     private String id;
 
@@ -14,7 +22,7 @@ public class StaffDTO {
     private LocalDate hireDate;
     
     // Assistant specific fields (as String, to be parsed into Enum later)
-    private String assistantRole;
+    private String role;
 
     public StaffDTO() {}
 
@@ -39,6 +47,6 @@ public class StaffDTO {
     public LocalDate getHireDate() { return hireDate; }
     public void setHireDate(LocalDate hireDate) { this.hireDate = hireDate; }
 
-    public String getAssistantRole() { return assistantRole; }
-    public void setAssistantRole(String assistantRole) { this.assistantRole = assistantRole; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }

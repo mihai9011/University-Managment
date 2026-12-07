@@ -7,16 +7,24 @@
 <body>
     <h1>Add or Edit Enrollment</h1>
 
-    <form th:action="@{/enrollments}" th:object="${enrollment}" method="post">
+    <form th:action="@{/enrollments}" th:object="${enrollment}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Student ID:</label>
         <input type="text" th:field="*{studentId}" required />
+        <span th:if="${#fields.hasErrors('studentId')}" th:errors="*{studentId}" style="color: red;"></span>
         <br><br>
 
         <label>Course ID:</label>
         <input type="text" th:field="*{courseId}" required />
+        <span th:if="${#fields.hasErrors('courseId')}" th:errors="*{courseId}" style="color: red;"></span>
         <br><br>
 
         <label>Grade:</label>
@@ -28,6 +36,7 @@
             <option value="D">D</option>
             <option value="F">F</option>
         </select>
+        <span th:if="${#fields.hasErrors('grade')}" th:errors="*{grade}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>

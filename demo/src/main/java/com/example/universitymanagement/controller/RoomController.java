@@ -2,14 +2,18 @@ package com.example.universitymanagement.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.universitymanagement.model.Room;
 import com.example.universitymanagement.service.RoomService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/rooms")
@@ -46,14 +50,26 @@ public class RoomController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Room room){
-        roomServ.save(room);
+    public String save(@Valid @ModelAttribute("room") Room room, BindingResult bindingResult){
+        if(bindingResult.hasErrors()){
+            return "room/form";
+        }
+        try{
+            roomServ.save(room);
+        } catch(IllegalArgumentException e){
+            bindingResult.reject("error.business", e.getMessage());
+            return "room/form";
+        }
         return "redirect:/rooms";
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id){
-        roomServ.delete(id);
+    public String delete(@PathVariable String id, RedirectAttributes redirectAttributes){
+        try{
+            roomServ.delete(id);
+        } catch(IllegalArgumentException e){
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/rooms";
     }
 }

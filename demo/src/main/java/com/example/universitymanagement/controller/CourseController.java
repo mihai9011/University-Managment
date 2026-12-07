@@ -2,14 +2,18 @@ package com.example.universitymanagement.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.universitymanagement.model.Course;
 import com.example.universitymanagement.service.CourseService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/courses")
@@ -46,14 +50,26 @@ public class CourseController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Course course){
-        courseServ.save(course);
+    public String save(@Valid @ModelAttribute("course") Course course, BindingResult bindingResult){
+        if(bindingResult.hasErrors()){
+            return "course/form";
+        }
+        try{
+            courseServ.save(course);
+        } catch(IllegalArgumentException e){
+            bindingResult.reject("error.business", e.getMessage());
+            return "course/form";
+        }
         return "redirect:/courses";
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id){
-        courseServ.delete(id);
+    public String delete(@PathVariable String id, RedirectAttributes redirectAttributes){
+        try{
+            courseServ.delete(id);
+        } catch(IllegalArgumentException e){
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/courses";
     }
 }

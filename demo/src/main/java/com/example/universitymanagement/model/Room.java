@@ -14,11 +14,18 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Room extends BaseEntity {
+	@Positive(message = "Capacity must be greater than 0")
 	private double capacity;
+	@NotBlank(message = "Room number is required")
+	@Size(max = 50, message = "Room number must be at most 50 characters")
 	private String number;
+	@NotBlank(message = "University ID is required")
 	@Column(name = "university_id")
 	private String universityId; // not in the uml, needed to keep University.rooms in sync
 	// read-only link over the same column, gives the foreign key in mysql

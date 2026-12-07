@@ -2,9 +2,13 @@ package com.example.universitymanagement.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.example.universitymanagement.model.TeachingAssignment;
 import com.example.universitymanagement.service.TeachingAssignmentService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/teachingassignments")
@@ -42,14 +46,26 @@ public class TeachingAssignmentController {
 
 
     @PostMapping
-    public String save(@ModelAttribute TeachingAssignment teachingAssignment) {
-        teachingAssignmentService.save(teachingAssignment);
+    public String save(@Valid @ModelAttribute("teachingAssignment") TeachingAssignment teachingAssignment, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "teachingassignment/form";
+        }
+        try {
+            teachingAssignmentService.save(teachingAssignment);
+        } catch (IllegalArgumentException e) {
+            bindingResult.reject("error.business", e.getMessage());
+            return "teachingassignment/form";
+        }
         return "redirect:/teachingassignments"; 
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
-        teachingAssignmentService.delete(id);
+    public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            teachingAssignmentService.delete(id);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/teachingassignments"; 
     }
 }

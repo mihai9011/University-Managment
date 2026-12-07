@@ -6,13 +6,18 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Enrollment extends BaseEntity {
+	@NotBlank(message = "Student ID is required")
 	@Column(name = "student_id")
 	private String studentId;
+	@NotBlank(message = "Course ID is required")
 	@Column(name = "course_id")
 	private String courseId;
+	@NotNull(message = "Grade is required")
 	@Enumerated(EnumType.STRING)
 	private Grade grade = Grade.NA;
 	// read-only link over the same column, gives the foreign key in mysql

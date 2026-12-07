@@ -9,6 +9,7 @@
     <h1>Teaching Assignments</h1>
     
     <a th:href="@{/teachingassignments/new}">Add a new assignment</a>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
     <table border="1">

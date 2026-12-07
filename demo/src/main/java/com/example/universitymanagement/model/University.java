@@ -11,10 +11,16 @@ import org.hibernate.annotations.FetchMode;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class University extends BaseEntity {
+	@NotBlank(message = "University name is required")
+	@Size(min = 2, max = 100, message = "University name must be between 2 and 100 characters")
 	private String name;
+	@NotBlank(message = "City is required")
+	@Size(min = 2, max = 100, message = "City must be between 2 and 100 characters")
 	private String city;
 	@OneToMany(mappedBy = "university", fetch = FetchType.EAGER)
 	@Fetch(FetchMode.SUBSELECT)

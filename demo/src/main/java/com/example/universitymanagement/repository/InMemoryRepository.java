@@ -9,8 +9,18 @@ import com.example.universitymanagement.model.BaseEntity;
 public abstract class InMemoryRepository<T extends BaseEntity> extends AbstractRepo<T> {
 
     private final List<T> list = new ArrayList<>();
+    private final String prefix;
+
+    protected InMemoryRepository(String file, Class<T> type) {
+        this.prefix = type.getSimpleName().toLowerCase();
+        list.addAll(SeedReader.read(file, type));
+    }
 
     public T save(T entity) {
+        if (entity.getId() == null || entity.getId().isBlank()) {
+            entity.setId(nextId(prefix));
+        }
+
         // replace if it already exists (acts as update)
         delete(entity.getId());         
         list.add(entity);

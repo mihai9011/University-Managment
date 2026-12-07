@@ -14,14 +14,24 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Course extends BaseEntity {
+	@NotBlank(message = "Title is required")
+	@Size(min = 2, max = 100, message = "Title must be between 2 and 100 characters")
 	private String title;
+	@Positive(message = "Credits must be greater than 0")
 	private int credits;
+	@NotBlank(message = "Semester is required")
+	@Size(max = 20, message = "Semester must be at most 20 characters")
 	private String semester; // neue Eigenschaft (Aufgabe 5)
+	@NotBlank(message = "Department ID is required")
 	@Column(name = "department_id")
 	private String departmentId;
+	@NotBlank(message = "Room ID is required")
 	@Column(name = "room_id")
 	private String roomId;
 	// read-only link over the same column, gives the foreign key in mysql

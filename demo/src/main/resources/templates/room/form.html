@@ -7,20 +7,29 @@
 <body>
     <h1>Add or Edit Room</h1>
 
-    <form th:action="@{/rooms}" th:object="${room}" method="post">
+    <form th:action="@{/rooms}" th:object="${room}" method="post" novalidate>
+
+        <div th:if="${#fields.hasAnyErrors()}" style="color: red;">
+            <ul>
+                <li th:each="err : ${#fields.errors()}" th:text="${err}"></li>
+            </ul>
+        </div>
 
         <input type="hidden" th:field="*{id}" />
 
         <label>Number:</label>
         <input type="text" th:field="*{number}" required />
+        <span th:if="${#fields.hasErrors('number')}" th:errors="*{number}" style="color: red;"></span>
         <br><br>
 
         <label>Capacity:</label>
         <input type="number" th:field="*{capacity}" min="1" step="any" required />
+        <span th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}" style="color: red;"></span>
         <br><br>
 
         <label>University ID:</label>
         <input type="text" th:field="*{universityId}" required />
+        <span th:if="${#fields.hasErrors('universityId')}" th:errors="*{universityId}" style="color: red;"></span>
         <br><br>
 
         <button type="submit">Save</button>
