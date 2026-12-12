@@ -9,6 +9,7 @@ import com.example.universitymanagement.repository.Repo;
 import jakarta.annotation.PostConstruct;
 
 import java.util.List;
+import java.util.Comparator;
 
 @Service
 public class RoomService {
@@ -58,8 +59,20 @@ public class RoomService {
         }
     }
 
-    public List<Room> getAll(){
-        return roomRepo.findAll();
+        public List<Room> getAll(){
+            return getAll("", "", "number", "asc");
+        }
+
+        public List<Room> getAll(String numberFilter, String universityIdFilter, String sortBy, String direction){
+        Comparator<Room> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "capacity" -> Comparator.comparingDouble(Room::getCapacity);
+            case "universityid" -> Comparator.comparing(Room::getUniversityId, ListQuerySupport.textOrder());
+            default -> Comparator.comparing(Room::getNumber, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(roomRepo.findAll(),
+            room -> ListQuerySupport.matches(room.getNumber(), numberFilter)
+                && ListQuerySupport.matches(room.getUniversityId(), universityIdFilter),
+            comparator, direction);
     }
 
     public Room getById(String id){

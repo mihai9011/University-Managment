@@ -12,6 +12,7 @@ import com.example.universitymanagement.repository.Repo;
 import jakarta.annotation.PostConstruct;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -75,7 +76,18 @@ public class CourseService {
     }
 
     public List<Course> getAll(){
-        return courseRepo.findAll();
+        return getAll("", "", "title", "asc");
+    }
+
+    public List<Course> getAll(String titleFilter, String semesterFilter, String sortBy, String direction){
+        Comparator<Course> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "credits" -> Comparator.comparingInt(Course::getCredits);
+            default -> Comparator.comparing(Course::getTitle, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(courseRepo.findAll(),
+                course -> ListQuerySupport.matches(course.getTitle(), titleFilter)
+                        && ListQuerySupport.matches(course.getSemester(), semesterFilter),
+                comparator, direction);
     }
 
     public Course getById(String id){

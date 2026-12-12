@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.example.universitymanagement.model.University;
 import com.example.universitymanagement.repository.Repo;
 
+import java.util.Comparator;
 import java.util.List;
 
 
@@ -36,7 +37,18 @@ public class UniversityService {
     }
 
     public List<University> getAll(){
-        return universityRepo.findAll();
+        return getAll("", "", "name", "asc");
+    }
+
+    public List<University> getAll(String nameFilter, String cityFilter, String sortBy, String direction){
+        Comparator<University> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "city" -> Comparator.comparing(University::getCity, ListQuerySupport.textOrder());
+            default -> Comparator.comparing(University::getName, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(universityRepo.findAll(),
+                university -> ListQuerySupport.matches(university.getName(), nameFilter)
+                        && ListQuerySupport.matches(university.getCity(), cityFilter),
+                comparator, direction);
     }
 
     public University getById(String id){

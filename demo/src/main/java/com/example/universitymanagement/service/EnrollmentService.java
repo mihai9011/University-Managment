@@ -1,5 +1,6 @@
 package com.example.universitymanagement.service;
 
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -72,7 +73,18 @@ public class EnrollmentService {
     }
 
     public List<Enrollment> getAll() {
-        return enrollmentRepo.findAll();
+        return getAll("", "", "studentId", "asc");
+    }
+
+    public List<Enrollment> getAll(String studentIdFilter, String courseIdFilter, String sortBy, String direction) {
+        Comparator<Enrollment> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "courseid" -> Comparator.comparing(Enrollment::getCourseId, ListQuerySupport.textOrder());
+            default -> Comparator.comparing(Enrollment::getStudentId, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(enrollmentRepo.findAll(),
+                enrollment -> ListQuerySupport.matches(enrollment.getStudentId(), studentIdFilter)
+                        && ListQuerySupport.matches(enrollment.getCourseId(), courseIdFilter),
+                comparator, direction);
     }
 
     public Enrollment getById(String id) {
