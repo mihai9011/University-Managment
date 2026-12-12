@@ -1,52 +1,185 @@
-[
-  {
-    "name" : "Babes-Bolyai University",
-    "city" : "Cluj-Napoca",
-    "id" : "university-1"
-  },
-  {
-    "name" : "Technical University of Cluj-Napoca",
-    "city" : "Cluj-Napoca",
-    "id" : "university-2"
-  },
-  {
-    "name" : "University of Bucharest",
-    "city" : "Bucharest",
-    "id" : "university-3"
-  },
-  {
-    "name" : "Politehnica University of Bucharest",
-    "city" : "Bucharest",
-    "id" : "university-4"
-  },
-  {
-    "name" : "Alexandru Ioan Cuza University",
-    "city" : "Iasi",
-    "id" : "university-5"
-  },
-  {
-    "name" : "West University of Timisoara",
-    "city" : "Timisoara",
-    "id" : "university-6"
-  },
-  {
-    "name" : "University of Oradea",
-    "city" : "Oradea",
-    "id" : "university-7"
-  },
-  {
-    "name" : "Lucian Blaga University of Sibiu",
-    "city" : "Sibiu",
-    "id" : "university-8"
-  },
-  {
-    "name" : "Transilvania University of Brasov",
-    "city" : "Brasov",
-    "id" : "university-9"
-  },
-  {
-    "name" : "University of Craiova",
-    "city" : "Craiova",
-    "id" : "university-10"
-  }
-]
+[ {
+  "name" : "Babes-Bolyai University",
+  "city" : "Cluj-Napoca",
+  "id" : "university-1"
+}, {
+  "name" : "Technical University of Cluj-Napoca",
+  "city" : "Cluj-Napoca",
+  "id" : "university-2"
+}, {
+  "name" : "University of Bucharest",
+  "city" : "Bucharest",
+  "id" : "university-3"
+}, {
+  "name" : "Politehnica University of Bucharest",
+  "city" : "Bucharest",
+  "id" : "university-4"
+}, {
+  "name" : "Alexandru Ioan Cuza University",
+  "city" : "Iasi",
+  "id" : "university-5"
+}, {
+  "name" : "West University of Timisoara",
+  "city" : "Timisoara",
+  "id" : "university-6"
+}, {
+  "name" : "University of Oradea",
+  "city" : "Oradea",
+  "id" : "university-7"
+}, {
+  "name" : "Lucian Blaga University of Sibiu",
+  "city" : "Sibiu",
+  "id" : "university-8"
+}, {
+  "name" : "Transilvania University of Brasov",
+  "city" : "Brasov",
+  "id" : "university-9"
+}, {
+  "name" : "University of Craiova",
+  "city" : "Craiova",
+  "id" : "university-10"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-11"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-12"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-13"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-14"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-15"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-16"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-17"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-18"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-19"
+}, {
+  "name" : "Other",
+  "city" : "City",
+  "id" : "university-20"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-21"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-22"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-23"
+}, {
+  "name" : "Renamed",
+  "city" : "City",
+  "id" : "university-24"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-25"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-26"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-27"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-28"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-29"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-30"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-31"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-32"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-33"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-34"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-35"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-36"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-37"
+}, {
+  "name" : "Other",
+  "city" : "City",
+  "id" : "university-38"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-39"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-40"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-41"
+}, {
+  "name" : "Renamed",
+  "city" : "City",
+  "id" : "university-42"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-43"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-44"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-45"
+}, {
+  "name" : "University",
+  "city" : "City",
+  "id" : "university-46"
+} ]
