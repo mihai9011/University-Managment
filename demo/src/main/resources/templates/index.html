@@ -19,5 +19,9 @@
         <li><a th:href="@{/enrollments}">Enrollments</a></li>
         <li><a th:href="@{/teachingassignments}">Teaching Assignments</a></li>
     </ul>
+
+    <p th:if="${#arrays.contains(@environment.activeProfiles, 'mysql')}">
+        <a th:href="@{/sql}">MySQL Console</a>
+    </p>
 </body>
 </html>
