@@ -21,8 +21,16 @@ public class StudentController {
     }
 
     @GetMapping
-    public String getAll(Model model) {
-        model.addAttribute("students", studentService.getAll());
+    public String getAll(Model model,
+                         @RequestParam(defaultValue = "") String nameFilter,
+                         @RequestParam(defaultValue = "") String emailFilter,
+                         @RequestParam(defaultValue = "name") String sortBy,
+                         @RequestParam(defaultValue = "asc") String direction) {
+        model.addAttribute("students", studentService.getAll(nameFilter, emailFilter, sortBy, direction));
+        model.addAttribute("nameFilter", nameFilter);
+        model.addAttribute("emailFilter", emailFilter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
         return "student/index";
     }
 
