@@ -27,6 +27,17 @@
         </th:block>
     </table>
 
+    <h2>Teaching Assignments</h2>
+    <p th:if="${#lists.isEmpty(staff.assignments)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(staff.assignments)}">
+        <tr><th>ID</th><th>Course ID</th><th>Type</th></tr>
+        <tr th:each="a : ${staff.assignments}">
+            <td><a th:href="@{'/teachingassignments/' + ${a.id}}" th:text="${a.id}"></a></td>
+            <td><a th:href="@{'/courses/' + ${a.courseId}}" th:text="${a.courseId}"></a></td>
+            <td th:text="${a.managing}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/staff/' + ${staff.id} + '/edit'}">Edit</a>
     <a th:href="@{/staff}">Back to list</a>

@@ -14,6 +14,17 @@
         <tr><th>Birth Date</th><td th:text="${student.birthDate}"></td></tr>
     </table>
 
+    <h2>Enrollments</h2>
+    <p th:if="${#lists.isEmpty(student.enrollments)}">None</p>
+    <table border="1" th:unless="${#lists.isEmpty(student.enrollments)}">
+        <tr><th>ID</th><th>Course ID</th><th>Grade</th></tr>
+        <tr th:each="e : ${student.enrollments}">
+            <td><a th:href="@{'/enrollments/' + ${e.id}}" th:text="${e.id}"></a></td>
+            <td><a th:href="@{'/courses/' + ${e.courseId}}" th:text="${e.courseId}"></a></td>
+            <td th:text="${e.grade}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/students/' + ${student.id} + '/edit'}">Edit</a>
     <a th:href="@{/students}">Back to list</a>
