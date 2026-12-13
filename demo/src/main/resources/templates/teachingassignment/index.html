@@ -11,7 +11,6 @@
     <h1>Teaching Assignments</h1>
     
     <a th:href="@{/teachingassignments/new}">Add a new assignment</a>
-    <p th:if="${success}" th:text="${success}" style="color: green;"></p>
     <p class="alert-success" th:if="${success}" th:text="${success}"></p>
     <p class="alert-error" th:if="${error}" th:text="${error}"></p>
     <br><br>
