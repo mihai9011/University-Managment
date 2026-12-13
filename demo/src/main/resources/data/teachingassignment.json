@@ -70,41 +70,5 @@
         "staffId":  "staff-7",
         "managing":  "COURSE",
         "id":  "teachingassignment-12"
-    },
-    {
-        "courseId":  "course-15",
-        "staffId":  "staff-15",
-        "managing":  "LAB",
-        "id":  "teachingassignment-13"
-    },
-    {
-        "courseId":  "course-15",
-        "staffId":  "staff-15",
-        "managing":  "SEMINAR",
-        "id":  "teachingassignment-14"
-    },
-    {
-        "courseId":  "course-24",
-        "staffId":  "staff-23",
-        "managing":  "LAB",
-        "id":  "teachingassignment-15"
-    },
-    {
-        "courseId":  "course-31",
-        "staffId":  "staff-30",
-        "managing":  "LAB",
-        "id":  "teachingassignment-16"
-    },
-    {
-        "courseId":  "course-31",
-        "staffId":  "staff-30",
-        "managing":  "SEMINAR",
-        "id":  "teachingassignment-17"
-    },
-    {
-        "courseId":  "course-40",
-        "staffId":  "staff-38",
-        "managing":  "LAB",
-        "id":  "teachingassignment-18"
     }
 ]

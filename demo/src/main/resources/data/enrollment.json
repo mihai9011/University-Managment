@@ -70,53 +70,5 @@
         "courseId":  "course-9",
         "grade":  "A",
         "id":  "enrollment-12"
-    },
-    {
-        "studentId":  "student-13",
-        "courseId":  "course-13",
-        "grade":  "NA",
-        "id":  "enrollment-13"
-    },
-    {
-        "studentId":  "student-21",
-        "courseId":  "course-20",
-        "grade":  "NA",
-        "id":  "enrollment-14"
-    },
-    {
-        "studentId":  "student-22",
-        "courseId":  "course-21",
-        "grade":  "NA",
-        "id":  "enrollment-15"
-    },
-    {
-        "studentId":  "student-26",
-        "courseId":  "course-24",
-        "grade":  "NA",
-        "id":  "enrollment-16"
-    },
-    {
-        "studentId":  "student-31",
-        "courseId":  "course-29",
-        "grade":  "NA",
-        "id":  "enrollment-17"
-    },
-    {
-        "studentId":  "student-39",
-        "courseId":  "course-36",
-        "grade":  "NA",
-        "id":  "enrollment-18"
-    },
-    {
-        "studentId":  "student-40",
-        "courseId":  "course-37",
-        "grade":  "NA",
-        "id":  "enrollment-19"
-    },
-    {
-        "studentId":  "student-44",
-        "courseId":  "course-40",
-        "grade":  "NA",
-        "id":  "enrollment-20"
     }
 ]
