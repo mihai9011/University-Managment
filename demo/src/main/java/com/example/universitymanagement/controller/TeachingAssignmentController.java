@@ -54,7 +54,7 @@ public class TeachingAssignmentController {
 
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("teachingAssignment") TeachingAssignment teachingAssignment, BindingResult bindingResult) {
+    public String save(@Valid @ModelAttribute("teachingAssignment") TeachingAssignment teachingAssignment, BindingResult bindingResult, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
             return "teachingassignment/form";
         }
@@ -64,6 +64,7 @@ public class TeachingAssignmentController {
             bindingResult.reject("error.business", e.getMessage());
             return "teachingassignment/form";
         }
+        redirectAttributes.addFlashAttribute("success", "Teaching assignment saved successfully.");
         return "redirect:/teachingassignments"; 
     }
 
@@ -71,6 +72,7 @@ public class TeachingAssignmentController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             teachingAssignmentService.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Teaching assignment deleted successfully.");
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

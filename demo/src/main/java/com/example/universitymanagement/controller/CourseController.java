@@ -59,7 +59,7 @@ public class CourseController {
     }
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("course") Course course, BindingResult bindingResult){
+    public String save(@Valid @ModelAttribute("course") Course course, BindingResult bindingResult, RedirectAttributes redirectAttributes){
         if(bindingResult.hasErrors()){
             return "course/form";
         }
@@ -69,6 +69,7 @@ public class CourseController {
             bindingResult.reject("error.business", e.getMessage());
             return "course/form";
         }
+        redirectAttributes.addFlashAttribute("success", "Course saved successfully.");
         return "redirect:/courses";
     }
 
@@ -76,6 +77,7 @@ public class CourseController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes){
         try{
             courseServ.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Course deleted successfully.");
         } catch(IllegalArgumentException e){
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
