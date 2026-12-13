@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav class="navbar" th:fragment="navbar">
+        <a class="brand" th:href="@{/}">University Management</a>
+        <a th:href="@{/universities}">Universities</a>
+        <a th:href="@{/departments}">Departments</a>
+        <a th:href="@{/rooms}">Rooms</a>
+        <a th:href="@{/courses}">Courses</a>
+        <a th:href="@{/staff}">Staff</a>
+        <a th:href="@{/students}">Students</a>
+        <a th:href="@{/enrollments}">Enrollments</a>
+        <a th:href="@{/teachingassignments}">Teaching Assignments</a>
+        <a th:if="${#arrays.contains(@environment.activeProfiles, 'mysql')}" th:href="@{/sql}">MySQL Console</a>
+    </nav>
+</body>
+</html>

@@ -3,25 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <title>University Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>University Management</h1>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
+        <h1>University Management</h1>
 
-    <p>Storage: <b th:text="${#strings.arrayJoin(@environment.activeProfiles, ', ')}">file</b></p>
+        <p>Storage: <span class="badge" th:text="${#strings.arrayJoin(@environment.activeProfiles, ', ')}">file</span></p>
 
-    <ul>
-        <li><a th:href="@{/universities}">Universities</a></li>
-        <li><a th:href="@{/departments}">Departments</a></li>
-        <li><a th:href="@{/rooms}">Rooms</a></li>
-        <li><a th:href="@{/courses}">Courses</a></li>
-        <li><a th:href="@{/staff}">Staff</a></li>
-        <li><a th:href="@{/students}">Students</a></li>
-        <li><a th:href="@{/enrollments}">Enrollments</a></li>
-        <li><a th:href="@{/teachingassignments}">Teaching Assignments</a></li>
-    </ul>
+        <ul class="card-grid">
+            <li><a th:href="@{/universities}">Universities</a></li>
+            <li><a th:href="@{/departments}">Departments</a></li>
+            <li><a th:href="@{/rooms}">Rooms</a></li>
+            <li><a th:href="@{/courses}">Courses</a></li>
+            <li><a th:href="@{/staff}">Staff</a></li>
+            <li><a th:href="@{/students}">Students</a></li>
+            <li><a th:href="@{/enrollments}">Enrollments</a></li>
+            <li><a th:href="@{/teachingassignments}">Teaching Assignments</a></li>
+        </ul>
 
-    <p th:if="${#arrays.contains(@environment.activeProfiles, 'mysql')}">
-        <a th:href="@{/sql}">MySQL Console</a>
-    </p>
+        <p th:if="${#arrays.contains(@environment.activeProfiles, 'mysql')}">
+            <a class="btn" th:href="@{/sql}">MySQL Console</a>
+        </p>
+    </main>
 </body>
 </html>

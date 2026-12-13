@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Department Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Department Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${department.id}"></td></tr>
         <tr><th>Name</th><td th:text="${department.name}"></td></tr>
         <tr><th>University ID</th><td th:text="${department.universityId}"></td></tr>
@@ -15,7 +18,7 @@
 
     <h2>Courses</h2>
     <p th:if="${#lists.isEmpty(department.courses)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(department.courses)}">
+    <table th:unless="${#lists.isEmpty(department.courses)}">
         <tr><th>ID</th><th>Title</th><th>Semester</th></tr>
         <tr th:each="c : ${department.courses}">
             <td><a th:href="@{'/courses/' + ${c.id}}" th:text="${c.id}"></a></td>
@@ -26,7 +29,7 @@
 
     <h2>Teachers</h2>
     <p th:if="${#lists.isEmpty(department.teachers)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(department.teachers)}">
+    <table th:unless="${#lists.isEmpty(department.teachers)}">
         <tr><th>ID</th><th>Name</th><th>Title</th></tr>
         <tr th:each="t : ${department.teachers}">
             <td><a th:href="@{'/staff/' + ${t.id}}" th:text="${t.id}"></a></td>
@@ -38,5 +41,6 @@
     <br>
     <a th:href="@{'/departments/' + ${department.id} + '/edit'}">Edit</a>
     <a th:href="@{/departments}">Back to list</a>
+    </main>
 </body>
 </html>

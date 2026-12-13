@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Room Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Room Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${room.id}"></td></tr>
         <tr><th>Number</th><td th:text="${room.number}"></td></tr>
         <tr><th>Capacity</th><td th:text="${room.capacity}"></td></tr>
@@ -16,7 +19,7 @@
 
     <h2>Courses</h2>
     <p th:if="${#lists.isEmpty(room.courses)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(room.courses)}">
+    <table th:unless="${#lists.isEmpty(room.courses)}">
         <tr><th>ID</th><th>Title</th><th>Semester</th></tr>
         <tr th:each="c : ${room.courses}">
             <td><a th:href="@{'/courses/' + ${c.id}}" th:text="${c.id}"></a></td>
@@ -28,5 +31,6 @@
     <br>
     <a th:href="@{'/rooms/' + ${room.id} + '/edit'}">Edit</a>
     <a th:href="@{/rooms}">Back to list</a>
+    </main>
 </body>
 </html>

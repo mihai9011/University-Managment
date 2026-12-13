@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Course Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${course.id}"></td></tr>
         <tr><th>Title</th><td th:text="${course.title}"></td></tr>
         <tr><th>Credits</th><td th:text="${course.credits}"></td></tr>
@@ -18,7 +21,7 @@
 
     <h2>Enrollments</h2>
     <p th:if="${#lists.isEmpty(course.enrollments)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(course.enrollments)}">
+    <table th:unless="${#lists.isEmpty(course.enrollments)}">
         <tr><th>ID</th><th>Student ID</th><th>Grade</th></tr>
         <tr th:each="e : ${course.enrollments}">
             <td><a th:href="@{'/enrollments/' + ${e.id}}" th:text="${e.id}"></a></td>
@@ -29,7 +32,7 @@
 
     <h2>Teaching Assignments</h2>
     <p th:if="${#lists.isEmpty(course.assignments)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(course.assignments)}">
+    <table th:unless="${#lists.isEmpty(course.assignments)}">
         <tr><th>ID</th><th>Staff ID</th><th>Type</th></tr>
         <tr th:each="a : ${course.assignments}">
             <td><a th:href="@{'/teachingassignments/' + ${a.id}}" th:text="${a.id}"></a></td>
@@ -41,5 +44,6 @@
     <br>
     <a th:href="@{'/courses/' + ${course.id} + '/edit'}">Edit</a>
     <a th:href="@{/courses}">Back to list</a>
+    </main>
 </body>
 </html>

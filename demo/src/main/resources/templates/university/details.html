@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>University Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>University Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${university.id}"></td></tr>
         <tr><th>Name</th><td th:text="${university.name}"></td></tr>
         <tr><th>City</th><td th:text="${university.city}"></td></tr>
@@ -15,7 +18,7 @@
 
     <h2>Departments</h2>
     <p th:if="${#lists.isEmpty(university.departments)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(university.departments)}">
+    <table th:unless="${#lists.isEmpty(university.departments)}">
         <tr><th>ID</th><th>Name</th></tr>
         <tr th:each="dep : ${university.departments}">
             <td><a th:href="@{'/departments/' + ${dep.id}}" th:text="${dep.id}"></a></td>
@@ -25,7 +28,7 @@
 
     <h2>Rooms</h2>
     <p th:if="${#lists.isEmpty(university.rooms)}">None</p>
-    <table border="1" th:unless="${#lists.isEmpty(university.rooms)}">
+    <table th:unless="${#lists.isEmpty(university.rooms)}">
         <tr><th>ID</th><th>Number</th><th>Capacity</th></tr>
         <tr th:each="room : ${university.rooms}">
             <td><a th:href="@{'/rooms/' + ${room.id}}" th:text="${room.id}"></a></td>
@@ -37,5 +40,6 @@
     <br>
     <a th:href="@{'/universities/' + ${university.id} + '/edit'}">Edit</a>
     <a th:href="@{/universities}">Back to list</a>
+    </main>
 </body>
 </html>
