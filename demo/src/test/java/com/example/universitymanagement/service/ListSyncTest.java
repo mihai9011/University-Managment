@@ -268,7 +268,7 @@ class ListSyncTest {
         assertThrows(IllegalArgumentException.class, () -> rooms.delete(room.getId()));
         assertTrue(universities.getAll().contains(university));
         assertTrue(departments.getAll().contains(department));
-        assertTrue(rooms.getAll().contains(room));
+        assertTrue(rooms.getAll("", "", "", "").contains(room));
     }
 
     @Test

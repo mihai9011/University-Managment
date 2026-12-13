@@ -21,8 +21,16 @@ public class TeachingAssignmentController {
     }
 
     @GetMapping
-    public String getAll(Model model) {
-        model.addAttribute("assignments", teachingAssignmentService.getAll());
+    public String getAll(Model model,
+                         @RequestParam(defaultValue = "") String courseIdFilter,
+                         @RequestParam(defaultValue = "") String staffIdFilter,
+                         @RequestParam(defaultValue = "courseId") String sortBy,
+                         @RequestParam(defaultValue = "asc") String direction) {
+        model.addAttribute("assignments", teachingAssignmentService.getAll(courseIdFilter, staffIdFilter, sortBy, direction));
+        model.addAttribute("courseIdFilter", courseIdFilter);
+        model.addAttribute("staffIdFilter", staffIdFilter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
         return "teachingassignment/index";
     }
 

@@ -2,6 +2,7 @@ package com.example.universitymanagement.service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -64,7 +65,18 @@ public class StudentService implements ValidatableService{
     }
 
     public List<Student> getAll(){
-        return studentRepo.findAll();
+        return getAll("", "", "name", "asc");
+    }
+
+    public List<Student> getAll(String nameFilter, String emailFilter, String sortBy, String direction){
+        Comparator<Student> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "email" -> Comparator.comparing(Student::getEmail, ListQuerySupport.textOrder());
+            default -> Comparator.comparing(Student::getName, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(studentRepo.findAll(),
+                student -> ListQuerySupport.matches(student.getName(), nameFilter)
+                        && ListQuerySupport.matches(student.getEmail(), emailFilter),
+                comparator, direction);
     }
 
     public Student getById(String id){

@@ -21,8 +21,16 @@ public class EnrollmentController {
     }
 
     @GetMapping
-    public String getAll(Model model) {
-        model.addAttribute("enrollments", enrollmentService.getAll());
+    public String getAll(Model model,
+                         @RequestParam(defaultValue = "") String studentIdFilter,
+                         @RequestParam(defaultValue = "") String courseIdFilter,
+                         @RequestParam(defaultValue = "studentId") String sortBy,
+                         @RequestParam(defaultValue = "asc") String direction) {
+        model.addAttribute("enrollments", enrollmentService.getAll(studentIdFilter, courseIdFilter, sortBy, direction));
+        model.addAttribute("studentIdFilter", studentIdFilter);
+        model.addAttribute("courseIdFilter", courseIdFilter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
         return "enrollment/index";
     }
 

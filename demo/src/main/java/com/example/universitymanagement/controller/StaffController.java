@@ -35,8 +35,16 @@ public class StaffController {
     }
 
     @GetMapping
-    public String getAll(Model model) {
-        model.addAttribute("staffList", staffService.getAll());
+    public String getAll(Model model,
+                         @RequestParam(defaultValue = "") String nameFilter,
+                         @RequestParam(defaultValue = "") String typeFilter,
+                         @RequestParam(defaultValue = "name") String sortBy,
+                         @RequestParam(defaultValue = "asc") String direction) {
+        model.addAttribute("staffList", staffService.getAll(nameFilter, typeFilter, sortBy, direction));
+        model.addAttribute("nameFilter", nameFilter);
+        model.addAttribute("typeFilter", typeFilter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
         return "staff/index";
     }
 

@@ -1,6 +1,7 @@
 package com.example.universitymanagement.service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -146,7 +147,25 @@ public class StaffService implements ValidatableService{
     }
 
     public List<Staff> getAll(){
-        return staffRepo.findAll();
+        return getAll("", "", "name", "asc");
+    }
+
+    public List<Staff> getAll(String nameFilter, String typeFilter, String sortBy, String direction){
+        Comparator<Staff> comparator = switch (ListQuerySupport.normalize(sortBy)) {
+            case "type" -> Comparator.comparing(this::staffType, ListQuerySupport.textOrder());
+            default -> Comparator.comparing(Staff::getName, ListQuerySupport.textOrder());
+        };
+        return ListQuerySupport.filterAndSort(staffRepo.findAll(),
+                staff -> ListQuerySupport.matches(staff.getName(), nameFilter)
+                        && ListQuerySupport.matches(staffType(staff), typeFilter),
+                comparator, direction);
+    }
+
+    private String staffType(Staff staff) {
+        if (staff instanceof Assistant) {
+            return "assistant";
+        }
+        return staff instanceof Teacher ? "teacher" : null;
     }
 
     public Staff getById(String id){

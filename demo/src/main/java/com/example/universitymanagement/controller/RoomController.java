@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.universitymanagement.model.Room;
@@ -26,8 +27,16 @@ public class RoomController {
     }
 
     @GetMapping
-    public String getAll(Model model){
-        model.addAttribute("rooms", roomServ.getAll());
+    public String getAll(Model model,
+                         @RequestParam(defaultValue = "") String numberFilter,
+                         @RequestParam(defaultValue = "") String universityIdFilter,
+                         @RequestParam(defaultValue = "number") String sortBy,
+                         @RequestParam(defaultValue = "asc") String direction){
+        model.addAttribute("rooms", roomServ.getAll(numberFilter, universityIdFilter, sortBy, direction));
+        model.addAttribute("numberFilter", numberFilter);
+        model.addAttribute("universityIdFilter", universityIdFilter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
         return "room/index";
     }
 

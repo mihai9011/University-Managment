@@ -12,6 +12,25 @@
     <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
+    <form method="get" th:action="@{/enrollments}">
+        <label for="enrollment-student-filter">Student ID</label>
+        <input id="enrollment-student-filter" type="text" name="studentIdFilter" th:value="${studentIdFilter}">
+        <label for="enrollment-course-filter">Course ID</label>
+        <input id="enrollment-course-filter" type="text" name="courseIdFilter" th:value="${courseIdFilter}">
+        <label for="enrollment-sort">Sort by</label>
+        <select id="enrollment-sort" name="sortBy">
+            <option value="studentId" th:selected="${sortBy == 'studentId'}">Student ID</option>
+            <option value="courseId" th:selected="${sortBy == 'courseId'}">Course ID</option>
+        </select>
+        <label for="enrollment-direction">Direction</label>
+        <select id="enrollment-direction" name="direction">
+            <option value="asc" th:selected="${direction == 'asc'}">Ascending</option>
+            <option value="desc" th:selected="${direction == 'desc'}">Descending</option>
+        </select>
+        <button type="submit">Apply</button>
+        <a th:href="@{/enrollments}">Reset</a>
+    </form>
+
     <table border="1">
         <thead>
             <tr>

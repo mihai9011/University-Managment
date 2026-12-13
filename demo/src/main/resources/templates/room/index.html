@@ -12,6 +12,26 @@
     <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
+    <form method="get" th:action="@{/rooms}">
+        <label for="room-number-filter">Room number</label>
+        <input id="room-number-filter" type="text" name="numberFilter" th:value="${numberFilter}">
+        <label for="room-university-filter">University ID</label>
+        <input id="room-university-filter" type="text" name="universityIdFilter" th:value="${universityIdFilter}">
+        <label for="room-sort">Sort by</label>
+        <select id="room-sort" name="sortBy">
+            <option value="number" th:selected="${sortBy == 'number'}">Number</option>
+            <option value="capacity" th:selected="${sortBy == 'capacity'}">Capacity</option>
+            <option value="universityId" th:selected="${sortBy == 'universityId'}">University ID</option>
+        </select>
+        <label for="room-direction">Direction</label>
+        <select id="room-direction" name="direction">
+            <option value="asc" th:selected="${direction == 'asc'}">Ascending</option>
+            <option value="desc" th:selected="${direction == 'desc'}">Descending</option>
+        </select>
+        <button type="submit">Apply</button>
+        <a th:href="@{/rooms}">Reset</a>
+    </form>
+
     <table border="1">
         <thead>
             <tr>

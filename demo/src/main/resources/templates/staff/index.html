@@ -12,6 +12,29 @@
     <p th:if="${error}" th:text="${error}" style="color: red;"></p>
     <br><br>
 
+    <form method="get" th:action="@{/staff}">
+        <label for="staff-name-filter">Name</label>
+        <input id="staff-name-filter" type="text" name="nameFilter" th:value="${nameFilter}">
+        <label for="staff-type-filter">Type</label>
+        <select id="staff-type-filter" name="typeFilter">
+            <option value="" th:selected="${typeFilter == ''}">All types</option>
+            <option value="teacher" th:selected="${typeFilter == 'teacher'}">Teacher</option>
+            <option value="assistant" th:selected="${typeFilter == 'assistant'}">Assistant</option>
+        </select>
+        <label for="staff-sort">Sort by</label>
+        <select id="staff-sort" name="sortBy">
+            <option value="name" th:selected="${sortBy == 'name'}">Name</option>
+            <option value="type" th:selected="${sortBy == 'type'}">Type</option>
+        </select>
+        <label for="staff-direction">Direction</label>
+        <select id="staff-direction" name="direction">
+            <option value="asc" th:selected="${direction == 'asc'}">Ascending</option>
+            <option value="desc" th:selected="${direction == 'desc'}">Descending</option>
+        </select>
+        <button type="submit">Apply</button>
+        <a th:href="@{/staff}">Reset</a>
+    </form>
+
     <table border="1">
         <thead>
             <tr>
