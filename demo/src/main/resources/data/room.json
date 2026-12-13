@@ -1,231 +1,278 @@
-[ {
-  "capacity" : 30.0,
-  "number" : "A101",
-  "universityId" : "university-1",
-  "id" : "room-1"
-}, {
-  "capacity" : 40.0,
-  "number" : "A102",
-  "universityId" : "university-1",
-  "id" : "room-2"
-}, {
-  "capacity" : 120.0,
-  "number" : "B201",
-  "universityId" : "university-1",
-  "id" : "room-3"
-}, {
-  "capacity" : 25.0,
-  "number" : "C001",
-  "universityId" : "university-2",
-  "id" : "room-4"
-}, {
-  "capacity" : 60.0,
-  "number" : "C002",
-  "universityId" : "university-2",
-  "id" : "room-5"
-}, {
-  "capacity" : 80.0,
-  "number" : "D10",
-  "universityId" : "university-3",
-  "id" : "room-6"
-}, {
-  "capacity" : 35.0,
-  "number" : "D11",
-  "universityId" : "university-3",
-  "id" : "room-7"
-}, {
-  "capacity" : 200.0,
-  "number" : "E5",
-  "universityId" : "university-4",
-  "id" : "room-8"
-}, {
-  "capacity" : 45.0,
-  "number" : "F1",
-  "universityId" : "university-5",
-  "id" : "room-9"
-}, {
-  "capacity" : 50.0,
-  "number" : "G3",
-  "universityId" : "university-6",
-  "id" : "room-10"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-11",
-  "id" : "room-11"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-12",
-  "id" : "room-12"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-13",
-  "id" : "room-13"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-14",
-  "id" : "room-14"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-15",
-  "id" : "room-15"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-16",
-  "id" : "room-16"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-16",
-  "id" : "room-17"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-17",
-  "id" : "room-18"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-18",
-  "id" : "room-19"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-20",
-  "id" : "room-20"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-21",
-  "id" : "room-21"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-22",
-  "id" : "room-22"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-23",
-  "id" : "room-23"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-24",
-  "id" : "room-24"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-25",
-  "id" : "room-25"
-}, {
-  "capacity" : 10.0,
-  "number" : "Renamed",
-  "universityId" : "university-26",
-  "id" : "room-26"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-27",
-  "id" : "room-27"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-28",
-  "id" : "room-28"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-29",
-  "id" : "room-29"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-30",
-  "id" : "room-30"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-31",
-  "id" : "room-31"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-32",
-  "id" : "room-32"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-33",
-  "id" : "room-33"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-34",
-  "id" : "room-34"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-34",
-  "id" : "room-35"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-35",
-  "id" : "room-36"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-36",
-  "id" : "room-37"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-38",
-  "id" : "room-38"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-39",
-  "id" : "room-39"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-40",
-  "id" : "room-40"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-41",
-  "id" : "room-41"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-42",
-  "id" : "room-42"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-43",
-  "id" : "room-43"
-}, {
-  "capacity" : 10.0,
-  "number" : "Renamed",
-  "universityId" : "university-44",
-  "id" : "room-44"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-45",
-  "id" : "room-45"
-}, {
-  "capacity" : 30.0,
-  "number" : "101",
-  "universityId" : "university-46",
-  "id" : "room-46"
-} ]
+[
+    {
+        "capacity":  30.0,
+        "number":  "A101",
+        "universityId":  "university-1",
+        "id":  "room-1"
+    },
+    {
+        "capacity":  40.0,
+        "number":  "A102",
+        "universityId":  "university-1",
+        "id":  "room-2"
+    },
+    {
+        "capacity":  120.0,
+        "number":  "B201",
+        "universityId":  "university-1",
+        "id":  "room-3"
+    },
+    {
+        "capacity":  25.0,
+        "number":  "C001",
+        "universityId":  "university-2",
+        "id":  "room-4"
+    },
+    {
+        "capacity":  60.0,
+        "number":  "C002",
+        "universityId":  "university-2",
+        "id":  "room-5"
+    },
+    {
+        "capacity":  80.0,
+        "number":  "D10",
+        "universityId":  "university-3",
+        "id":  "room-6"
+    },
+    {
+        "capacity":  35.0,
+        "number":  "D11",
+        "universityId":  "university-3",
+        "id":  "room-7"
+    },
+    {
+        "capacity":  200.0,
+        "number":  "E5",
+        "universityId":  "university-4",
+        "id":  "room-8"
+    },
+    {
+        "capacity":  45.0,
+        "number":  "F1",
+        "universityId":  "university-5",
+        "id":  "room-9"
+    },
+    {
+        "capacity":  50.0,
+        "number":  "G3",
+        "universityId":  "university-6",
+        "id":  "room-10"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-11",
+        "id":  "room-11"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-12",
+        "id":  "room-12"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-13",
+        "id":  "room-13"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-14",
+        "id":  "room-14"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-15",
+        "id":  "room-15"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-16",
+        "id":  "room-16"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-16",
+        "id":  "room-17"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-17",
+        "id":  "room-18"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-18",
+        "id":  "room-19"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-20",
+        "id":  "room-20"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-21",
+        "id":  "room-21"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-22",
+        "id":  "room-22"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-23",
+        "id":  "room-23"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-24",
+        "id":  "room-24"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-25",
+        "id":  "room-25"
+    },
+    {
+        "capacity":  10.0,
+        "number":  "Renamed",
+        "universityId":  "university-26",
+        "id":  "room-26"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-27",
+        "id":  "room-27"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-28",
+        "id":  "room-28"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-29",
+        "id":  "room-29"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-30",
+        "id":  "room-30"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-31",
+        "id":  "room-31"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-32",
+        "id":  "room-32"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-33",
+        "id":  "room-33"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-34",
+        "id":  "room-34"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-34",
+        "id":  "room-35"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-35",
+        "id":  "room-36"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-36",
+        "id":  "room-37"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-38",
+        "id":  "room-38"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-39",
+        "id":  "room-39"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-40",
+        "id":  "room-40"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-41",
+        "id":  "room-41"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-42",
+        "id":  "room-42"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-43",
+        "id":  "room-43"
+    },
+    {
+        "capacity":  10.0,
+        "number":  "Renamed",
+        "universityId":  "university-44",
+        "id":  "room-44"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-45",
+        "id":  "room-45"
+    },
+    {
+        "capacity":  30.0,
+        "number":  "101",
+        "universityId":  "university-46",
+        "id":  "room-46"
+    }
+]
