@@ -59,7 +59,7 @@ public class DepartmentController {
     }
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("department") Department department, BindingResult bindingResult){
+    public String save(@Valid @ModelAttribute("department") Department department, BindingResult bindingResult, RedirectAttributes redirectAttributes){
         if(bindingResult.hasErrors()){
             return "department/form";
         }
@@ -69,6 +69,7 @@ public class DepartmentController {
             bindingResult.reject("error.business", e.getMessage());
             return "department/form";
         }
+        redirectAttributes.addFlashAttribute("success", "Department saved successfully.");
         return "redirect:/departments";
     }
 
@@ -76,6 +77,7 @@ public class DepartmentController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes){
         try{
             departmentServ.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Department deleted successfully.");
         } catch(IllegalArgumentException e){
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

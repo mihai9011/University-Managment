@@ -1,295 +1,82 @@
-[ {
-  "title" : "Programming Fundamentals",
-  "credits" : 6,
-  "semester" : "1",
-  "departmentId" : "department-1",
-  "roomId" : "room-1",
-  "id" : "course-1"
-}, {
-  "title" : "Data Structures",
-  "credits" : 6,
-  "semester" : "2",
-  "departmentId" : "department-1",
-  "roomId" : "room-2",
-  "id" : "course-2"
-}, {
-  "title" : "Databases",
-  "credits" : 5,
-  "semester" : "3",
-  "departmentId" : "department-1",
-  "roomId" : "room-3",
-  "id" : "course-3"
-}, {
-  "title" : "Linear Algebra",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-2",
-  "roomId" : "room-2",
-  "id" : "course-4"
-}, {
-  "title" : "Calculus",
-  "credits" : 6,
-  "semester" : "2",
-  "departmentId" : "department-2",
-  "roomId" : "room-3",
-  "id" : "course-5"
-}, {
-  "title" : "Mechanics",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-3",
-  "roomId" : "room-1",
-  "id" : "course-6"
-}, {
-  "title" : "Control Systems",
-  "credits" : 6,
-  "semester" : "4",
-  "departmentId" : "department-4",
-  "roomId" : "room-4",
-  "id" : "course-7"
-}, {
-  "title" : "Digital Circuits",
-  "credits" : 5,
-  "semester" : "3",
-  "departmentId" : "department-5",
-  "roomId" : "room-5",
-  "id" : "course-8"
-}, {
-  "title" : "Constitutional Law",
-  "credits" : 4,
-  "semester" : "1",
-  "departmentId" : "department-6",
-  "roomId" : "room-6",
-  "id" : "course-9"
-}, {
-  "title" : "Microeconomics",
-  "credits" : 5,
-  "semester" : "2",
-  "departmentId" : "department-9",
-  "roomId" : "room-9",
-  "id" : "course-10"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-11",
-  "roomId" : "room-11",
-  "id" : "course-11"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-12",
-  "roomId" : "room-12",
-  "id" : "course-12"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-13",
-  "roomId" : "room-13",
-  "id" : "course-13"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-14",
-  "roomId" : "room-14",
-  "id" : "course-14"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-15",
-  "roomId" : "room-15",
-  "id" : "course-15"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-17",
-  "roomId" : "room-17",
-  "id" : "course-16"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-18",
-  "roomId" : "room-18",
-  "id" : "course-17"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-19",
-  "roomId" : "room-19",
-  "id" : "course-18"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-20",
-  "roomId" : "room-20",
-  "id" : "course-19"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-21",
-  "roomId" : "room-21",
-  "id" : "course-20"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-22",
-  "roomId" : "room-22",
-  "id" : "course-21"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-23",
-  "roomId" : "room-23",
-  "id" : "course-22"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-24",
-  "roomId" : "room-24",
-  "id" : "course-23"
-}, {
-  "title" : "Renamed",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-26",
-  "roomId" : "room-26",
-  "id" : "course-24"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-27",
-  "roomId" : "room-27",
-  "id" : "course-25"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-28",
-  "roomId" : "room-28",
-  "id" : "course-26"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-29",
-  "roomId" : "room-29",
-  "id" : "course-27"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-30",
-  "roomId" : "room-30",
-  "id" : "course-28"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-31",
-  "roomId" : "room-31",
-  "id" : "course-29"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-32",
-  "roomId" : "room-32",
-  "id" : "course-30"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-33",
-  "roomId" : "room-33",
-  "id" : "course-31"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-35",
-  "roomId" : "room-35",
-  "id" : "course-32"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-36",
-  "roomId" : "room-36",
-  "id" : "course-33"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-37",
-  "roomId" : "room-37",
-  "id" : "course-34"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-38",
-  "roomId" : "room-38",
-  "id" : "course-35"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-39",
-  "roomId" : "room-39",
-  "id" : "course-36"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-40",
-  "roomId" : "room-40",
-  "id" : "course-37"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-41",
-  "roomId" : "room-41",
-  "id" : "course-38"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-42",
-  "roomId" : "room-42",
-  "id" : "course-39"
-}, {
-  "title" : "Renamed",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-44",
-  "roomId" : "room-44",
-  "id" : "course-40"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-45",
-  "roomId" : "room-45",
-  "id" : "course-41"
-}, {
-  "title" : "Course",
-  "credits" : 5,
-  "semester" : "1",
-  "departmentId" : "department-46",
-  "roomId" : "room-46",
-  "id" : "course-42"
-} ]
+[
+    {
+        "title":  "Programming Fundamentals",
+        "credits":  6,
+        "semester":  "1",
+        "departmentId":  "department-1",
+        "roomId":  "room-1",
+        "id":  "course-1"
+    },
+    {
+        "title":  "Data Structures",
+        "credits":  6,
+        "semester":  "2",
+        "departmentId":  "department-1",
+        "roomId":  "room-2",
+        "id":  "course-2"
+    },
+    {
+        "title":  "Databases",
+        "credits":  5,
+        "semester":  "3",
+        "departmentId":  "department-1",
+        "roomId":  "room-3",
+        "id":  "course-3"
+    },
+    {
+        "title":  "Linear Algebra",
+        "credits":  5,
+        "semester":  "1",
+        "departmentId":  "department-2",
+        "roomId":  "room-2",
+        "id":  "course-4"
+    },
+    {
+        "title":  "Calculus",
+        "credits":  6,
+        "semester":  "2",
+        "departmentId":  "department-2",
+        "roomId":  "room-3",
+        "id":  "course-5"
+    },
+    {
+        "title":  "Mechanics",
+        "credits":  5,
+        "semester":  "1",
+        "departmentId":  "department-3",
+        "roomId":  "room-1",
+        "id":  "course-6"
+    },
+    {
+        "title":  "Control Systems",
+        "credits":  6,
+        "semester":  "4",
+        "departmentId":  "department-4",
+        "roomId":  "room-4",
+        "id":  "course-7"
+    },
+    {
+        "title":  "Digital Circuits",
+        "credits":  5,
+        "semester":  "3",
+        "departmentId":  "department-5",
+        "roomId":  "room-5",
+        "id":  "course-8"
+    },
+    {
+        "title":  "Constitutional Law",
+        "credits":  4,
+        "semester":  "1",
+        "departmentId":  "department-6",
+        "roomId":  "room-6",
+        "id":  "course-9"
+    },
+    {
+        "title":  "Microeconomics",
+        "credits":  5,
+        "semester":  "2",
+        "departmentId":  "department-9",
+        "roomId":  "room-9",
+        "id":  "course-10"
+    }
+]

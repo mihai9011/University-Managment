@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Add or Edit Student</h1>
 
     <form th:action="@{/students}" th:object="${student}" method="post" novalidate>
@@ -37,5 +40,6 @@
 
     <br>
     <a th:href="@{/students}">Back to list</a>
+    </main>
 </body>
 </html>

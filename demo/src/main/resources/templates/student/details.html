@@ -3,19 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>Student Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Student Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${student.id}"></td></tr>
         <tr><th>Name</th><td th:text="${student.name}"></td></tr>
         <tr><th>Email</th><td th:text="${student.email}"></td></tr>
         <tr><th>Birth Date</th><td th:text="${student.birthDate}"></td></tr>
     </table>
 
+    <h2>Enrollments</h2>
+    <p th:if="${#lists.isEmpty(student.enrollments)}">None</p>
+    <table th:unless="${#lists.isEmpty(student.enrollments)}">
+        <tr><th>ID</th><th>Course ID</th><th>Grade</th></tr>
+        <tr th:each="e : ${student.enrollments}">
+            <td><a th:href="@{'/enrollments/' + ${e.id}}" th:text="${e.id}"></a></td>
+            <td><a th:href="@{'/courses/' + ${e.courseId}}" th:text="${e.courseId}"></a></td>
+            <td th:text="${e.grade}"></td>
+        </tr>
+    </table>
+
     <br>
     <a th:href="@{'/students/' + ${student.id} + '/edit'}">Edit</a>
     <a th:href="@{/students}">Back to list</a>
+    </main>
 </body>
 </html>

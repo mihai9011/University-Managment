@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Teaching Assignment Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Teaching Assignment Details</h1>
 
-    <table border="1">
+    <table>
         <tr><th>ID</th><td th:text="${teachingAssignment.id}"></td></tr>
         <tr><th>Course ID</th><td th:text="${teachingAssignment.courseId}"></td></tr>
         <tr><th>Staff ID</th><td th:text="${teachingAssignment.staffId}"></td></tr>
@@ -17,5 +20,6 @@
     <br>
     <a th:href="@{'/teachingassignments/' + ${teachingAssignment.id} + '/edit'}">Edit</a>
     <a th:href="@{/teachingassignments}">Back to list</a>
+    </main>
 </body>
 </html>

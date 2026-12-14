@@ -1,231 +1,62 @@
-[ {
-  "name" : "Andrei Popescu",
-  "email" : "andrei.popescu@stud.ubbcluj.ro",
-  "birthDate" : "2003-04-12",
-  "id" : "student-1"
-}, {
-  "name" : "Elena Ionescu",
-  "email" : "elena.ionescu@stud.ubbcluj.ro",
-  "birthDate" : "2002-11-25",
-  "id" : "student-2"
-}, {
-  "name" : "Mihai Radu",
-  "email" : "mihai.radu@stud.ubbcluj.ro",
-  "birthDate" : "2003-08-03",
-  "id" : "student-3"
-}, {
-  "name" : "Ana Dumitrescu",
-  "email" : "ana.dumitrescu@stud.ubbcluj.ro",
-  "birthDate" : "2004-01-19",
-  "id" : "student-4"
-}, {
-  "name" : "Vlad Stoica",
-  "email" : "vlad.stoica@stud.ubbcluj.ro",
-  "birthDate" : "2003-06-30",
-  "id" : "student-5"
-}, {
-  "name" : "Ioana Enache",
-  "email" : "ioana.enache@stud.ubbcluj.ro",
-  "birthDate" : "2002-09-14",
-  "id" : "student-6"
-}, {
-  "name" : "Cristian Stan",
-  "email" : "cristian.stan@stud.ubbcluj.ro",
-  "birthDate" : "2003-12-05",
-  "id" : "student-7"
-}, {
-  "name" : "Maria Gheorghiu",
-  "email" : "maria.gheorghiu@stud.ubbcluj.ro",
-  "birthDate" : "2004-03-22",
-  "id" : "student-8"
-}, {
-  "name" : "Stefan Dobre",
-  "email" : "stefan.dobre@stud.ubbcluj.ro",
-  "birthDate" : "2002-07-17",
-  "id" : "student-9"
-}, {
-  "name" : "Diana Marin",
-  "email" : "diana.marin@stud.ubbcluj.ro",
-  "birthDate" : "2003-10-09",
-  "id" : "student-10"
-}, {
-  "name" : "Student",
-  "email" : "95c28d9a-e189-45eb-82b3-6196009c3a25@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-11"
-}, {
-  "name" : "Student",
-  "email" : "29292c99-1e7d-4209-bec0-eb6b8ca33b33@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-12"
-}, {
-  "name" : "Student",
-  "email" : "1dbe31b3-99f9-4b6b-9691-ad138cff7177@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-13"
-}, {
-  "name" : "Student",
-  "email" : "ce9c9d9b-0a4b-49ff-8d42-52d364020826@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-14"
-}, {
-  "name" : "Student",
-  "email" : "cebf20ab-981b-46dd-8e84-b344315ac335@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-15"
-}, {
-  "name" : "Student",
-  "email" : "3cc72ca4-f346-457f-8a82-b821f7d98093@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-16"
-}, {
-  "name" : "Student",
-  "email" : "188b311d-0427-481c-86de-e366ead27b8f@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-17"
-}, {
-  "name" : "Student",
-  "email" : "84e21ab5-1ec2-4792-ab89-102786ba656f@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-18"
-}, {
-  "name" : "Student",
-  "email" : "b0ca0138-a34d-40df-8741-631849eb2a81@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-19"
-}, {
-  "name" : "Student",
-  "email" : "9aca6cbe-1d6e-4f1f-a1f4-bf5473b94eb5@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-20"
-}, {
-  "name" : "Student",
-  "email" : "db6778c2-d6c1-466d-907d-d07d51e1d8e8@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-21"
-}, {
-  "name" : "Student",
-  "email" : "b62a10e0-7e07-4ec0-b4d6-da1b99c336dd@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-22"
-}, {
-  "name" : "Student",
-  "email" : "a45bfeec-5b52-44cc-81d4-c12a6afd6096@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-23"
-}, {
-  "name" : "Student",
-  "email" : "22649a12-5f92-4c83-aea7-26a0fb3cfaaf@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-24"
-}, {
-  "name" : "Student",
-  "email" : "8ac577c5-90b8-49d6-a556-fcfc517205b5@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-25"
-}, {
-  "name" : "Renamed",
-  "email" : "bcea31e0-1fa3-467a-8b6b-637f5b250db0@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-26"
-}, {
-  "name" : "Student",
-  "email" : "82b00689-57fa-4876-a541-a6e0535055b8@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-27"
-}, {
-  "name" : "Student",
-  "email" : "409b5729-99ca-4912-b9ad-28411e865806@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-28"
-}, {
-  "name" : "Student",
-  "email" : "73fbae7f-6958-4d94-8f54-453b43389cc9@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-29"
-}, {
-  "name" : "Student",
-  "email" : "3c846508-66de-4c67-ae3f-204a59e6b7f0@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-30"
-}, {
-  "name" : "Student",
-  "email" : "3c99f4f4-b199-4825-8841-df8cbbd6a6c2@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-31"
-}, {
-  "name" : "Student",
-  "email" : "8f189a6a-7d35-4461-8535-b1954b21df33@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-32"
-}, {
-  "name" : "Student",
-  "email" : "d67fe55e-9b6c-4715-bdf2-75426e657452@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-33"
-}, {
-  "name" : "Student",
-  "email" : "c1c35265-1d2a-4ef8-bb36-11eab5d9d47b@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-34"
-}, {
-  "name" : "Student",
-  "email" : "7a9fe446-b2d7-4340-9b0a-948982110330@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-35"
-}, {
-  "name" : "Student",
-  "email" : "db94f366-d3e4-4aef-907b-ec11b20c4fdc@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-36"
-}, {
-  "name" : "Student",
-  "email" : "74c013cb-c54b-4001-bf94-b7eb0eb87e33@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-37"
-}, {
-  "name" : "Student",
-  "email" : "f1978b5d-8303-4520-805d-ce07030c66d2@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-38"
-}, {
-  "name" : "Student",
-  "email" : "38e6e969-798c-4889-8a3f-7cf9e6b0a8ff@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-39"
-}, {
-  "name" : "Student",
-  "email" : "4fa71480-cf25-4b64-87cd-81cc6aa3189b@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-40"
-}, {
-  "name" : "Student",
-  "email" : "9352b84d-08b3-4f36-904e-1d014e1e0894@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-41"
-}, {
-  "name" : "Student",
-  "email" : "28436d52-c1a5-43d2-b946-1b12e166be4a@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-42"
-}, {
-  "name" : "Student",
-  "email" : "06e0864d-2bbe-441d-95fd-6b0bdf89c6e4@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-43"
-}, {
-  "name" : "Renamed",
-  "email" : "420d7405-7132-4eae-a344-b1e942fa65b2@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-44"
-}, {
-  "name" : "Student",
-  "email" : "8fa9c6a1-c187-45d8-bf57-4892588f9f9a@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-45"
-}, {
-  "name" : "Student",
-  "email" : "952e3c9f-e0de-4353-93a8-c4264ec8a8fe@test.com",
-  "birthDate" : "2000-01-15",
-  "id" : "student-46"
-} ]
+[
+    {
+        "name":  "Andrei Popescu",
+        "email":  "andrei.popescu@stud.ubbcluj.ro",
+        "birthDate":  "2003-04-12",
+        "id":  "student-1"
+    },
+    {
+        "name":  "Elena Ionescu",
+        "email":  "elena.ionescu@stud.ubbcluj.ro",
+        "birthDate":  "2002-11-25",
+        "id":  "student-2"
+    },
+    {
+        "name":  "Mihai Radu",
+        "email":  "mihai.radu@stud.ubbcluj.ro",
+        "birthDate":  "2003-08-03",
+        "id":  "student-3"
+    },
+    {
+        "name":  "Ana Dumitrescu",
+        "email":  "ana.dumitrescu@stud.ubbcluj.ro",
+        "birthDate":  "2004-01-19",
+        "id":  "student-4"
+    },
+    {
+        "name":  "Vlad Stoica",
+        "email":  "vlad.stoica@stud.ubbcluj.ro",
+        "birthDate":  "2003-06-30",
+        "id":  "student-5"
+    },
+    {
+        "name":  "Ioana Enache",
+        "email":  "ioana.enache@stud.ubbcluj.ro",
+        "birthDate":  "2002-09-14",
+        "id":  "student-6"
+    },
+    {
+        "name":  "Cristian Stan",
+        "email":  "cristian.stan@stud.ubbcluj.ro",
+        "birthDate":  "2003-12-05",
+        "id":  "student-7"
+    },
+    {
+        "name":  "Maria Gheorghiu",
+        "email":  "maria.gheorghiu@stud.ubbcluj.ro",
+        "birthDate":  "2004-03-22",
+        "id":  "student-8"
+    },
+    {
+        "name":  "Stefan Dobre",
+        "email":  "stefan.dobre@stud.ubbcluj.ro",
+        "birthDate":  "2002-07-17",
+        "id":  "student-9"
+    },
+    {
+        "name":  "Diana Marin",
+        "email":  "diana.marin@stud.ubbcluj.ro",
+        "birthDate":  "2003-10-09",
+        "id":  "student-10"
+    }
+]

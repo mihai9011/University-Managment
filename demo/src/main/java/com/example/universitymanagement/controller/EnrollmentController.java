@@ -54,7 +54,7 @@ public class EnrollmentController {
 
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("enrollment") Enrollment enrollment, BindingResult bindingResult) {
+    public String save(@Valid @ModelAttribute("enrollment") Enrollment enrollment, BindingResult bindingResult, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
             return "enrollment/form";
         }
@@ -64,6 +64,7 @@ public class EnrollmentController {
             bindingResult.reject("error.business", e.getMessage());
             return "enrollment/form";
         }
+        redirectAttributes.addFlashAttribute("success", "Enrollment saved successfully.");
         return "redirect:/enrollments"; 
     }
 
@@ -71,6 +72,7 @@ public class EnrollmentController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             enrollmentService.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Enrollment deleted successfully.");
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

@@ -59,7 +59,7 @@ public class RoomController {
     }
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("room") Room room, BindingResult bindingResult){
+    public String save(@Valid @ModelAttribute("room") Room room, BindingResult bindingResult, RedirectAttributes redirectAttributes){
         if(bindingResult.hasErrors()){
             return "room/form";
         }
@@ -69,6 +69,7 @@ public class RoomController {
             bindingResult.reject("error.business", e.getMessage());
             return "room/form";
         }
+        redirectAttributes.addFlashAttribute("success", "Room saved successfully.");
         return "redirect:/rooms";
     }
 
@@ -76,6 +77,7 @@ public class RoomController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes){
         try{
             roomServ.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Room deleted successfully.");
         } catch(IllegalArgumentException e){
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

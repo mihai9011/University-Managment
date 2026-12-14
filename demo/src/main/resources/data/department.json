@@ -1,185 +1,52 @@
-[ {
-  "name" : "Computer Science",
-  "universityId" : "university-1",
-  "id" : "department-1"
-}, {
-  "name" : "Mathematics",
-  "universityId" : "university-1",
-  "id" : "department-2"
-}, {
-  "name" : "Physics",
-  "universityId" : "university-1",
-  "id" : "department-3"
-}, {
-  "name" : "Automation",
-  "universityId" : "university-2",
-  "id" : "department-4"
-}, {
-  "name" : "Electronics",
-  "universityId" : "university-2",
-  "id" : "department-5"
-}, {
-  "name" : "Law",
-  "universityId" : "university-3",
-  "id" : "department-6"
-}, {
-  "name" : "Chemistry",
-  "universityId" : "university-3",
-  "id" : "department-7"
-}, {
-  "name" : "Mechanical Engineering",
-  "universityId" : "university-4",
-  "id" : "department-8"
-}, {
-  "name" : "Economics",
-  "universityId" : "university-5",
-  "id" : "department-9"
-}, {
-  "name" : "Medicine",
-  "universityId" : "university-6",
-  "id" : "department-10"
-}, {
-  "name" : "Department",
-  "universityId" : "university-11",
-  "id" : "department-11"
-}, {
-  "name" : "Department",
-  "universityId" : "university-12",
-  "id" : "department-12"
-}, {
-  "name" : "Department",
-  "universityId" : "university-13",
-  "id" : "department-13"
-}, {
-  "name" : "Department",
-  "universityId" : "university-14",
-  "id" : "department-14"
-}, {
-  "name" : "Department",
-  "universityId" : "university-15",
-  "id" : "department-15"
-}, {
-  "name" : "Department",
-  "universityId" : "university-16",
-  "id" : "department-16"
-}, {
-  "name" : "Department",
-  "universityId" : "university-16",
-  "id" : "department-17"
-}, {
-  "name" : "Department",
-  "universityId" : "university-17",
-  "id" : "department-18"
-}, {
-  "name" : "Department",
-  "universityId" : "university-18",
-  "id" : "department-19"
-}, {
-  "name" : "Department",
-  "universityId" : "university-20",
-  "id" : "department-20"
-}, {
-  "name" : "Department",
-  "universityId" : "university-21",
-  "id" : "department-21"
-}, {
-  "name" : "Department",
-  "universityId" : "university-22",
-  "id" : "department-22"
-}, {
-  "name" : "Department",
-  "universityId" : "university-23",
-  "id" : "department-23"
-}, {
-  "name" : "Department",
-  "universityId" : "university-24",
-  "id" : "department-24"
-}, {
-  "name" : "Department",
-  "universityId" : "university-25",
-  "id" : "department-25"
-}, {
-  "name" : "Renamed",
-  "universityId" : "university-26",
-  "id" : "department-26"
-}, {
-  "name" : "Department",
-  "universityId" : "university-27",
-  "id" : "department-27"
-}, {
-  "name" : "Department",
-  "universityId" : "university-28",
-  "id" : "department-28"
-}, {
-  "name" : "Department",
-  "universityId" : "university-29",
-  "id" : "department-29"
-}, {
-  "name" : "Department",
-  "universityId" : "university-30",
-  "id" : "department-30"
-}, {
-  "name" : "Department",
-  "universityId" : "university-31",
-  "id" : "department-31"
-}, {
-  "name" : "Department",
-  "universityId" : "university-32",
-  "id" : "department-32"
-}, {
-  "name" : "Department",
-  "universityId" : "university-33",
-  "id" : "department-33"
-}, {
-  "name" : "Department",
-  "universityId" : "university-34",
-  "id" : "department-34"
-}, {
-  "name" : "Department",
-  "universityId" : "university-34",
-  "id" : "department-35"
-}, {
-  "name" : "Department",
-  "universityId" : "university-35",
-  "id" : "department-36"
-}, {
-  "name" : "Department",
-  "universityId" : "university-36",
-  "id" : "department-37"
-}, {
-  "name" : "Department",
-  "universityId" : "university-38",
-  "id" : "department-38"
-}, {
-  "name" : "Department",
-  "universityId" : "university-39",
-  "id" : "department-39"
-}, {
-  "name" : "Department",
-  "universityId" : "university-40",
-  "id" : "department-40"
-}, {
-  "name" : "Department",
-  "universityId" : "university-41",
-  "id" : "department-41"
-}, {
-  "name" : "Department",
-  "universityId" : "university-42",
-  "id" : "department-42"
-}, {
-  "name" : "Department",
-  "universityId" : "university-43",
-  "id" : "department-43"
-}, {
-  "name" : "Renamed",
-  "universityId" : "university-44",
-  "id" : "department-44"
-}, {
-  "name" : "Department",
-  "universityId" : "university-45",
-  "id" : "department-45"
-}, {
-  "name" : "Department",
-  "universityId" : "university-46",
-  "id" : "department-46"
-} ]
+[
+    {
+        "name":  "Computer Science",
+        "universityId":  "university-1",
+        "id":  "department-1"
+    },
+    {
+        "name":  "Mathematics",
+        "universityId":  "university-1",
+        "id":  "department-2"
+    },
+    {
+        "name":  "Physics",
+        "universityId":  "university-1",
+        "id":  "department-3"
+    },
+    {
+        "name":  "Automation",
+        "universityId":  "university-2",
+        "id":  "department-4"
+    },
+    {
+        "name":  "Electronics",
+        "universityId":  "university-2",
+        "id":  "department-5"
+    },
+    {
+        "name":  "Law",
+        "universityId":  "university-3",
+        "id":  "department-6"
+    },
+    {
+        "name":  "Chemistry",
+        "universityId":  "university-3",
+        "id":  "department-7"
+    },
+    {
+        "name":  "Mechanical Engineering",
+        "universityId":  "university-4",
+        "id":  "department-8"
+    },
+    {
+        "name":  "Economics",
+        "universityId":  "university-5",
+        "id":  "department-9"
+    },
+    {
+        "name":  "Medicine",
+        "universityId":  "university-6",
+        "id":  "department-10"
+    }
+]

@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Staff List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <a th:href="@{/}">Home</a>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Staff Members</h1>
     
     <a th:href="@{/staff/new}">Add a new staff member</a>
-    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+    <p class="alert-success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert-error" th:if="${error}" th:text="${error}"></p>
     <br><br>
 
     <form method="get" th:action="@{/staff}">
@@ -35,7 +38,7 @@
         <a th:href="@{/staff}">Reset</a>
     </form>
 
-    <table border="1">
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -57,5 +60,6 @@
             </tr>
         </tbody>
     </table>
+    </main>
 </body>
 </html>

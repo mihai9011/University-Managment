@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Department Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main class="container">
     <h1>Add or Edit Department</h1>
 
     <form th:action="@{/departments}" th:object="${department}" method="post" novalidate>
@@ -32,5 +35,6 @@
 
     <br>
     <a th:href="@{/departments}">Back to list</a>
+    </main>
 </body>
 </html>

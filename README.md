@@ -2,35 +2,86 @@
 
 projekt 1: basic structure of a spring boot application, in-memory (no database).
 projekt 2: thymeleaf web interface (list, create, delete) on top of the same entities.
-projekt 3: the in-memory storage is replaced by json files (`InFileRepository`), the web interface gets details and edit pages.
+projekt 3: json file storage (`InFileRepository`), details and edit pages.
+projekt 4: three selectable storage profiles (`file`, `memory`, `mysql` with spring data jpa and docker), bean validation, `@ControllerAdvice` error handling, and an in-app mysql console (`/sql`).
+projekt 5: backend filtering and sorting across all entities, shared navigation bar and consistent css styling, complete related-entity details views, and success/error flash feedback.
 team of two: each of us owns half of the entities.
 
 ## run
+
+### 1. start the application
+
+from the `demo` folder:
 
 ```bash
 cd demo
 ./mvnw spring-boot:run
 ```
 
-start the app from the `demo` folder, the json files are found through a relative path.
-then open `http://localhost:8080/hello`. it answers `Die Anwendung funktioniert!`.
-the web interface starts at e.g. `http://localhost:8080/universities`.
+on windows powershell:
 
-run the tests with `./mvnw test`. the tests use the same json files as the app and overwrite
-them, so restore them afterwards with `git checkout -- demo/src/main/resources/data`.
+```powershell
+cd demo
+.\mvnw.cmd spring-boot:run
+```
+
+at startup, the console asks which storage profile to use:
+
+```text
+Storage (file/memory/mysql) [default: file]:
+```
+
+- `file` (default): reads and writes the json files in `demo/src/main/resources/data/`.
+- `memory`: loads the initial json seed data into memory; changes live only until the app stops.
+- `mysql`: persists all entities in a local mysql 8.4 database via spring data jpa and seeds it on first start.
+
+you can also pass a profile directly without the prompt, e.g. `./mvnw spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=memory"`.
+
+open `http://localhost:8080/` for the home page, or go directly to any entity route (e.g. `http://localhost:8080/universities`).
+
+### 2. running with mysql (docker)
+
+from the repository root, start the mysql container first:
+
+```bash
+docker compose up -d
+```
+
+database settings (defined in `docker-compose.yml` and `demo/src/main/resources/application-mysql.properties`):
+- host / port: `localhost:3306`
+- database: `university`
+- user / password: `uni` / `uni`
+
+when running with the `mysql` profile, an in-app sql console is available at `http://localhost:8080/sql`.
+
+to stop the container and reset the database back to the initial seed data:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+### 3. running the tests
+
+```bash
+cd demo
+./mvnw test
+```
+
+maven surefire points `data.dir` to `target/test-data`, so running tests via maven does not overwrite the seed files in `demo/src/main/resources/data/`.
 
 ## structure
 
 ```
 demo/src/main/java/com/example/universitymanagement/
-  model/        classes from the uml diagram
-  repository/   json file storage (`InFileRepository`)
-  service/      business logic and validation
-  controller/   one web controller per entity + HelloController
-demo/src/main/resources/templates/
-  <entity>/     index.html (table + details/edit/delete), details.html, form.html (create and edit)
-demo/src/main/resources/data/
-  <entity>.json one json file per entity, a list of objects
+  model/        jpa entities and validation annotations from the uml diagram
+  repository/   `Repo<T>` implementations for `file` (`InFileRepository`), `memory` (`InMemoryRepository`), and `mysql` (`*Jpa` / `*JpaData`)
+  service/      business logic, validation, list sync, filtering/sorting (`ListQuerySupport`), and sql console service
+  controller/   one web controller per entity, `GlobalExceptionHandler`, `SqlController`, `HelloController`
+demo/src/main/resources/
+  static/css/   shared stylesheet (`style.css`)
+  templates/    `index.html`, `error.html`, `fragments/nav.html`, `sql/index.html`, and `<entity>/{index,details,form}.html`
+  data/         `<entity>.json` seed files (10+ records per entity)
 ```
 
 layers are kept strictly separate: controller -> service -> repository -> model.
@@ -170,11 +221,13 @@ entities and routes: `/universities`, `/departments`, `/rooms`, `/courses`,
 | `Student` | `email`, `birthDate` |
 | `Teacher` | `email`, `hireDate` |
 
+## filtering, sorting, validation and ui (projekt 4 and 5)
+
+- **filtering and sorting:** every entity list page (`GET /<entity>`) supports two combined text/field filters plus sorting (`sortBy` and `direction=asc|desc`) handled in the service layer via `ListQuerySupport`, so it works identically across `file`, `memory`, and `mysql`.
+- **validation and error handling:** models carry jakarta bean validation annotations (`@NotBlank`, `@Email`, `@Past`, `@Min`, `@Size`, ...). controllers validate forms with `@Valid` + `BindingResult` and show inline field errors and business errors without losing input. unhandled exceptions are caught by `GlobalExceptionHandler` (`@ControllerAdvice`) and rendered through `templates/error.html`.
+- **feedback and navigation:** save and delete actions redirect with `success` or `error` flash messages. all pages share a common navigation bar (`fragments/nav.html`) and stylesheet (`static/css/style.css`).
+
 ## known limits
 
-- the data is kept in json files, written on every change. there is no locking, the app is
-  meant for one user at a time.
-- the tests run against the real json files (see "run").
-- invalid input (unknown id, duplicate or malformed e-mail, ...) is rejected by the
-  services with an `IllegalArgumentException`, which shows as a plain 500 error page.
-  friendly error messages are not part of projekt 2.
+- in `file` mode, data is kept in json files written on every change without file locking; use `mysql` mode for concurrent or persistent database usage.
+- running `ListSyncTest` directly from an ide without maven surefire's `data.dir` property may write to `demo/src/main/resources/data/`; prefer running tests via `./mvnw test`.

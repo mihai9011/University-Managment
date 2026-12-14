@@ -83,7 +83,7 @@ public class StaffController {
     }
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("staffDto") StaffDTO staffDto, BindingResult bindingResult) {
+    public String save(@Valid @ModelAttribute("staffDto") StaffDTO staffDto, BindingResult bindingResult, RedirectAttributes redirectAttributes) {
         Staff staff = buildStaff(staffDto, bindingResult);
         if (staff != null) {
             Set<String> dtoErrorFields = bindingResult.getFieldErrors().stream()
@@ -111,6 +111,7 @@ public class StaffController {
             return "staff/form";
         }
 
+        redirectAttributes.addFlashAttribute("success", "Staff member saved successfully.");
         return "redirect:/staff";
     }
 
@@ -151,6 +152,7 @@ public class StaffController {
     public String delete(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             staffService.delete(id);
+            redirectAttributes.addFlashAttribute("success", "Staff member deleted successfully.");
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
